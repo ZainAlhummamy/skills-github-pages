@@ -1,5 +1,5 @@
 import type { L, PageMeta, Section } from './types';
-import { companyIntro } from '../config/site';
+import { companyIntro, mainPhone } from '../config/site';
 
 /* Copy for the shared pages: home, security and backups, about, contact, 404.
  * Rules: see CONTENT-GUIDE.md. Sentences that go beyond the confirmed product
@@ -506,10 +506,10 @@ export const contact: L<ContactContent> = {
   ar: {
     title: 'احجز عرضاً توضيحياً لـ Genoa أو Genoa Gov | Genoa Systems',
     description:
-      'اطلب عرضاً توضيحياً لبرنامج Genoa للشركات أو Genoa Gov للدوائر الحكومية. املأ النموذج أو راسلنا مباشرة على واتساب وسنتواصل معك لتحديد موعد.',
+      `اطلب عرضاً توضيحياً لبرنامج Genoa للشركات أو Genoa Gov للدوائر الحكومية. اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج وسنتواصل معك.`,
     h1: 'احجز عرضاً توضيحياً',
     answer:
-      'لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov، املأ النموذج في هذه الصفحة أو راسلنا على واتساب. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك.',
+      `لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov، اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج في هذه الصفحة. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك.`,
     formHeading: 'نموذج طلب العرض',
     fields: {
       name: 'الاسم الكامل',
@@ -541,7 +541,7 @@ export const contact: L<ContactContent> = {
     privacy:
       'نستخدم هذه المعلومات للتواصل معك بشأن العرض التوضيحي فقط. لا يحفظ هذا الموقع بياناتك ولا يشاركها مع أي جهة.',
     noscript:
-      'يحتاج إرسال النموذج إلى تفعيل JavaScript. يمكنك بدلاً من ذلك مراسلتنا مباشرة على واتساب أو البريد الإلكتروني.',
+      `يحتاج إرسال النموذج إلى تفعيل JavaScript. يمكنك بدلاً من ذلك الاتصال بنا أو مراسلتنا على واتساب على الرقم ${mainPhone.local}، أو على البريد الإلكتروني.`,
     statusOpening: 'جارٍ فتح واتساب مع رسالة جاهزة. اضغط «إرسال» في واتساب لإكمال الطلب.',
     errorLabel: 'خطأ',
     errors: {
@@ -554,7 +554,7 @@ export const contact: L<ContactContent> = {
     },
     waMessageIntro: 'طلب عرض توضيحي من موقع Genoa',
     directHeading: 'تفضّل التواصل المباشر؟',
-    directBody: 'راسلنا على واتساب أو البريد الإلكتروني، واذكر اسم جهتك والبرنامج الذي يهمّك.',
+    directBody: `اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو على البريد الإلكتروني، واذكر اسم جهتك والبرنامج الذي يهمّك.`,
     emailLabel: 'البريد الإلكتروني',
     nextHeading: 'ماذا يحدث بعد إرسال الطلب؟',
     nextSteps: [
@@ -566,10 +566,10 @@ export const contact: L<ContactContent> = {
   en: {
     title: 'Book a Demo of Genoa or Genoa Gov | Genoa Systems',
     description:
-      'Request a demo of Genoa for companies or Genoa Gov for government departments. Fill in the form or message us on WhatsApp and we will arrange a time.',
+      `Request a demo of Genoa for companies or Genoa Gov for government departments. Call or WhatsApp us on ${mainPhone.local}, or fill in the form and we will arrange a time.`,
     h1: 'Book a demo of Genoa or Genoa Gov',
     answer:
-      'To book a demo of Genoa or Genoa Gov, fill in the form on this page or message us on WhatsApp. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department.',
+      `To book a demo of Genoa or Genoa Gov, call or WhatsApp us on ${mainPhone.local}, or fill in the form on this page. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department.`,
     formHeading: 'Demo request form',
     fields: {
       name: 'Full name',
@@ -601,7 +601,7 @@ export const contact: L<ContactContent> = {
     privacy:
       'We use these details only to contact you about the demo. This website does not store your details or share them with anyone.',
     noscript:
-      'Sending this form needs JavaScript. You can message us directly on WhatsApp or by email instead.',
+      `Sending this form needs JavaScript. You can call or WhatsApp us on ${mainPhone.local}, or email us, instead.`,
     statusOpening: 'Opening WhatsApp with a ready-made message. Press “Send” in WhatsApp to complete your request.',
     errorLabel: 'Error',
     errors: {
@@ -614,7 +614,7 @@ export const contact: L<ContactContent> = {
     },
     waMessageIntro: 'Demo request from the Genoa website',
     directHeading: 'Prefer to contact us directly?',
-    directBody: 'Message us on WhatsApp or by email and tell us your organisation and the product you are interested in.',
+    directBody: `Call or WhatsApp us on ${mainPhone.local}, or email us, and tell us your organisation and the product you are interested in.`,
     emailLabel: 'Email',
     nextHeading: 'What happens after you send the request?',
     nextSteps: [

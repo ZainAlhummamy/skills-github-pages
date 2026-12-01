@@ -27,6 +27,8 @@ export const ui = {
   callBar: { ar: 'رقم التواصل', en: 'Contact number' },
   callBarLabel: { ar: 'للتواصل والاستفسار:', en: 'Call us:' },
   callBarCta: { ar: 'اتصل الآن', en: 'Call now' },
+  /** Before the main number on a call button (contact page), e.g. «اتصل على 07714487455». */
+  callOn: { ar: 'اتصل على', en: 'Call' },
   whatsapp: { ar: 'راسلنا على واتساب', en: 'Message us on WhatsApp' },
   whatsappPrefill: {
     ar: 'مرحباً، أرغب بمعرفة المزيد عن برامج Genoa.',

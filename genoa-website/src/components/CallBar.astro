@@ -2,21 +2,21 @@
 /**
  * The contact number at the very top of every page, above the header (owner, 1 Dec 2026). The whole bar is one tel:
  * link. It scrolls away with the page; the header under it stays on screen. The number is written as one unbroken run
- * of digits so it reads the same in right-to-left text and when an assistant quotes it (callPhone, src/config/site.ts).
+ * of digits so it reads the same in right-to-left text and when an assistant quotes it (mainPhone, src/config/site.ts).
  */
 import type { Lang } from '../content/types';
 import { t } from '../i18n/ui';
-import { callPhone } from '../config/site';
+import { mainPhone } from '../config/site';
 import Icon from './Icon.astro';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 ---
 <aside class="call-bar" aria-label={t('callBar', lang)}>
   <div class="container call-bar-inner">
-    <a class="call-bar-link" href={`tel:${callPhone.e164}`}>
+    <a class="call-bar-link" href={`tel:${mainPhone.e164}`}>
       <span class="call-bar-icon"><Icon name="phone" /></span>
       <span class="call-bar-label">{t('callBarLabel', lang)}</span>
-      <span class="call-bar-number" dir="ltr">{callPhone.local}</span>
+      <span class="call-bar-number" dir="ltr">{mainPhone.local}</span>
       <span class="call-bar-cta">{t('callBarCta', lang)}</span>
     </a>
   </div>

@@ -26,7 +26,6 @@ They are read **during the build**, so changing one requires a redeploy.
 | Variable | Production | Example | What it does |
 |---|---|---|---|
 | `SITE_URL` | **required** | `https://site.genoasystem.com` | Final public origin, no trailing slash. Used for canonical tags, hreflang, sitemap, Open Graph, JSON-LD, robots.txt. Must match the host users actually land on. |
-| `WHATSAPP_NUMBER` | **required** | `9647XXXXXXXXX` | Digits only, international format. WhatsApp buttons and the demo form. |
 | `CONTACT_EMAIL` | **required** | `sales@genoa.iq` | Public e-mail on the contact page and in JSON-LD. |
 | `FORM_ENDPOINT` | optional | `https://formspree.io/f/xxxx` | POST target for the demo form. Empty = the form opens WhatsApp with a pre-filled message and nothing is stored. If set, the privacy sentence in `src/content/pages.ts` (`contact.privacy`) must be updated to name the service. |
 | `SITE_NOINDEX` | **never** | `true` | Staging only: every page gets `noindex, nofollow`, and every response an `X-Robots-Tag: noindex, nofollow` header (added to `dist/_headers`). robots.txt still allows crawling, so crawlers see the noindex and drop staging URLs they saw before. Use for preview/staging deploys. |
@@ -40,7 +39,6 @@ the production branch) or `PRODUCTION=true` (also `1` or `yes`, any case). `scri
 
 - `SITE_URL` is unset, the placeholder, ends with `/`, or its host is a `*.pages.dev`
   address, `localhost`, or a reserved `.example`, `.test`, `.invalid` or `.localhost` name;
-- `WHATSAPP_NUMBER` is unset, the placeholder, or not digits only;
 - `CONTACT_EMAIL` is unset, the placeholder, not an e-mail address, or at a reserved
   `.example`, `.test`, `.invalid` or `.localhost` domain;
 - `SITE_NOINDEX` is set to anything;
@@ -51,7 +49,11 @@ Fix the environment and redeploy; never weaken the check.
 
 Preview builds (any other branch, no `PRODUCTION`) are not checked this way: their build
 log ends with a "Before launch, set:" list while a placeholder is in use
-(`genoa-systems.example`, `9647000000000`) or while `SITE_NOINDEX=true`.
+(`genoa-systems.example`) or while `SITE_NOINDEX=true`.
+
+The phone and WhatsApp number (07714487455, the owner's main contact number since 1 Dec 2026) is fixed in
+`src/config/site.ts` (`mainPhone`), not a build variable: a `WHATSAPP_NUMBER` left in a host's settings is ignored
+and can be deleted.
 
 ## Host recipes
 
@@ -60,7 +62,7 @@ log ends with a "Before launch, set:" list while a placeholder is in use
 1. Workers & Pages → Create → Pages → Connect to Git → `ZainAlhummamy/skills-github-pages`.
 2. Production branch: `main`. Framework preset: **Astro**.
 3. Root directory: `genoa-website`. Build command: `npm run build`. Build output directory: `dist`.
-4. Environment variables (Production): `NODE_VERSION=22.23.4`, `SITE_URL`, `WHATSAPP_NUMBER`, `CONTACT_EMAIL` (+ `FORM_ENDPOINT` if used).
+4. Environment variables (Production): `NODE_VERSION=22.23.4`, `SITE_URL`, `CONTACT_EMAIL` (+ `FORM_ENDPOINT` if used).
 5. Environment variables (Preview): the same, plus `SITE_NOINDEX=true` and `SITE_URL=https://<project>.pages.dev`.
 6. `public/_redirects` (`/` → `/ar/` 301) and `public/_headers` (security + cache headers) are applied automatically.
 7. Custom domain: add `site.genoasystem.com` (a `CNAME` from `site` to `<project>.pages.dev` in the
@@ -122,7 +124,7 @@ preserve path and query). Leave preview addresses unredirected.
 
    ```bash
    cd genoa-website && npm ci
-   SITE_URL=https://site.genoasystem.com WHATSAPP_NUMBER=<digits> CONTACT_EMAIL=<real inbox> PRODUCTION=true npm run build
+   SITE_URL=https://site.genoasystem.com CONTACT_EMAIL=<real inbox> PRODUCTION=true npm run build
    ```
 
 2. Serve the contents of `dist/`. These servers ignore `_redirects` and `_headers`, so set the same rules in the

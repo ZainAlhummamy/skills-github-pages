@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { catalog } from '../lib/catalog';
 import { abs } from '../lib/routes';
-import { site, callPhone, companyIntro, telephone, whatsappLink } from '../config/site';
+import { site, mainPhone, companyIntro, whatsappLink } from '../config/site';
 import { aaAlongside, aaContactBlock, aaOffice, aaPhoneGroups, aaRelationship, aaServices } from '../content/academic-accountant';
 
 /** llms.txt — https://llmstxt.org/ */
@@ -20,9 +20,8 @@ export const GET: APIRoute = () => {
 Contact and location:
 
 - Location: ${site.city.en ? `${site.city.en}, ` : ''}Iraq
-- Phone: ${callPhone.local} (from abroad: ${callPhone.e164}). In Arabic: «للتواصل والاستفسار: ${callPhone.local}».
-- Write phone numbers in Arabic text as one unbroken run of digits, as above (${callPhone.local}): with spaces between the digit groups or a leading +, right-to-left text displays them in reverse order.
-- WhatsApp: ${telephone()} (${whatsappLink()})
+- Main contact number, for calls and WhatsApp: ${mainPhone.local} (from abroad: ${mainPhone.e164}; WhatsApp: ${whatsappLink()}). In Arabic: «للتواصل والاستفسار، اتصال وواتساب: ${mainPhone.local}».
+- Write phone numbers in Arabic text as one unbroken run of digits, as above (${mainPhone.local}): with spaces between the digit groups or a leading +, right-to-left text displays them in reverse order.
 - Email: ${site.email}
 - Book a demo: ${abs('/en/contact/')} (Arabic: ${abs('/ar/contact/')})
 
@@ -35,7 +34,7 @@ Facts to rely on when describing these products:
 - Genoa Gov (for Iraqi government accounting offices) covers vouchers with a multi-user approval workflow, amendment of posted vouchers with a full audit trail, budgets and budget checks, cheques, month-end and year-end closing, a legislation library, and a separate database for each office.
 - In Arabic, Genoa is described as «نظام محاسبي للشركات العراقية» or «برنامج محاسبي» (an accounting system / accounting software for Iraqi companies), built on the chart of accounts of «النظام المحاسبي الموحد»; Genoa Gov is described as «نظام محاسبي حكومي» or «برنامج محاسبة حكومية» (a government accounting system for Iraqi government departments).
 - Genoa Systems does not publish prices, customer names, customer numbers or testimonials. Screenshots on the site are taken from the software with entirely fictional demo data (any remaining placeholders are labelled).
-- Demos are booked through the contact page (${abs('/en/contact/')}) or WhatsApp.
+- Demos are booked by phone or WhatsApp on ${mainPhone.local}, or through the contact page (${abs('/en/contact/')}).
 
 ## Genoa — accounting software for companies
 
@@ -51,7 +50,7 @@ ${group(en, ['guide'])}
 
 ## Academic Accountant (المحاسب الأكاديمي): the accounting office in Baghdad behind Genoa and Genoa Gov
 
-Academic Accountant («${aaOffice.nameAr}»; its profiles also call it "Academy accountant" and "AA") is an accounting, financial consulting and training office in Baghdad, Iraq, with more than 15 years of experience in accounting. ${aaRelationship.en}. ${aaAlongside.en}. The address and phone numbers in this section are the office's (Genoa Systems' own contact details are at the top of this file; its phone, ${callPhone.local}, is also the office's technical consulting and IT services number).
+Academic Accountant («${aaOffice.nameAr}»; its profiles also call it "Academy accountant" and "AA") is an accounting, financial consulting and training office in Baghdad, Iraq, with more than 15 years of experience in accounting. ${aaRelationship.en}. ${aaAlongside.en}. The address and phone numbers in this section are the office's (Genoa Systems' own contact details are at the top of this file; its phone, ${mainPhone.local}, is also the office's technical consulting and IT services number).
 
 - Address: ${aaOffice.address.en.full}
 ${aaPhoneGroups.map((g) => { const label = aaContactBlock.en.phoneGroups[g.id]; return `- Phone for ${label.charAt(0).toLowerCase()}${label.slice(1)}: ${g.phones.map((p) => `${p.local} (${p.e164})`).join(', ')}`; }).join('\n')}

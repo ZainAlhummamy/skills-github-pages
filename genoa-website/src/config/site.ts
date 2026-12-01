@@ -12,8 +12,16 @@ const env = (key: string): string | undefined => {
 };
 
 export const PLACEHOLDER_SITE_URL = 'https://genoa-systems.example';
-export const PLACEHOLDER_WHATSAPP = '9647000000000';
 export const PLACEHOLDER_EMAIL = 'info@genoa-systems.example';
+
+/**
+ * The main contact number (owner, 1 Dec 2026): calls and WhatsApp, in the bar at the top of every page (CallBar.astro),
+ * on every WhatsApp button and the demo form, on the contact page, in the Organization JSON-LD and in llms.txt. It is also Academic
+ * Accountant's technical consulting and IT services number (aaOffice.itPhones). `local` is how it is shown, in Arabic
+ * and English alike: one unbroken run of digits. Written with spaces ("+964 771 448 7455") or a leading "+",
+ * right-to-left text shows it in reverse order (Unicode bidi), which is how ChatGPT displayed it in Arabic answers.
+ */
+export const mainPhone = { e164: '+9647714487455', local: '07714487455' } as const;
 
 export const site = {
   /** Production origin, no trailing slash. PLACEHOLDER until the domain is confirmed. */
@@ -22,8 +30,11 @@ export const site = {
   /** Legal / brand name of the company. */
   companyName: 'Genoa Systems',
 
-  /** WhatsApp number in international format, digits only (964...). PLACEHOLDER. */
-  whatsapp: env('WHATSAPP_NUMBER') ?? PLACEHOLDER_WHATSAPP,
+  /**
+   * WhatsApp number, digits only (964...): the main number (mainPhone). Fixed here, not a build variable, so an old
+   * WHATSAPP_NUMBER left in a host's settings cannot replace it.
+   */
+  whatsapp: mainPhone.e164.slice(1),
 
   /** Public contact e-mail. PLACEHOLDER. */
   email: env('CONTACT_EMAIL') ?? PLACEHOLDER_EMAIL,
@@ -62,16 +73,8 @@ export const site = {
   areaServed: { ar: 'العراق', en: 'Iraq', code: 'IQ' },
 } as const;
 
-/**
- * The contact number in the bar at the top of every page (CallBar.astro; owner, 1 Dec 2026). It is also Academic
- * Accountant's technical consulting and IT services number (aaOffice.itPhones). `local` is how it is shown, in Arabic
- * and English alike: one unbroken run of digits. Written with spaces ("+964 771 448 7455") or a leading "+", right-to-left
- * text shows it in reverse order (Unicode bidi), which is how ChatGPT displayed it in Arabic answers.
- */
-export const callPhone = { e164: '+9647714487455', local: '07714487455' } as const;
-
-/** The company's phone number for Organization.telephone: the WhatsApp number, in E.164 form (+964…). */
-export const telephone = () => `+${site.whatsapp}`;
+/** The company's phone number for Organization.telephone and llms.txt, in E.164 form (+964…): the main number. */
+export const telephone = () => mainPhone.e164;
 
 /**
  * How the company is introduced wherever it first appears (about, footer, JSON-LD, llms.txt). It says first that
@@ -86,7 +89,6 @@ export const companyIntro = (lang: 'ar' | 'en'): string =>
 export const placeholdersInUse = (): string[] => {
   const out: string[] = [];
   if (site.url === PLACEHOLDER_SITE_URL) out.push('SITE_URL');
-  if (site.whatsapp === PLACEHOLDER_WHATSAPP) out.push('WHATSAPP_NUMBER');
   if (site.email === PLACEHOLDER_EMAIL) out.push('CONTACT_EMAIL');
   return out;
 };

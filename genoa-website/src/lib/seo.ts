@@ -25,7 +25,8 @@ export const ids = {
 export const organizationNode = (lang: Lang): Node => {
   const pending = placeholdersInUse();
   const email = pending.includes('CONTACT_EMAIL') ? undefined : site.email;
-  const phone = pending.includes('WHATSAPP_NUMBER') ? undefined : telephone();
+  // The main number (mainPhone, src/config/site.ts): calls and WhatsApp.
+  const phone = telephone();
   return {
     '@type': 'Organization',
     '@id': ids.org,

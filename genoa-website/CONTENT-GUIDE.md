@@ -74,7 +74,8 @@ added to `CLAIMS-TO-VERIFY.md` for the team to confirm before launch.
   relationship between the office and Genoa Systems is not confirmed: never same owner, parent or subsidiary. Never
   put its address or phones where they could be read as Genoa Systems' own (Genoa Systems' city is not confirmed),
   and never add its profiles to Genoa Systems' `sameAs`. One exception, the owner's (1 Dec 2026): 07714487455 is the
-  site's contact number, in the bar at the top of every page (`callPhone`, `src/config/site.ts`) and in llms.txt.
+  site's main contact number, for calls and WhatsApp (`mainPhone`, `src/config/site.ts`): the bar at the top of every
+  page, every WhatsApp button and the demo form, the contact page, the Organization JSON-LD and llms.txt.
 - Phone numbers in Arabic text: one unbroken run of digits (07714487455), never spaced or with a leading +, which
   right-to-left text displays in reverse order.
 - What its AI and IT services are is not detailed yet: say that they exist and what they are for, nothing more.

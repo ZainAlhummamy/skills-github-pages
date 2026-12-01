@@ -195,12 +195,11 @@ const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'r
 if (!/^Sitemap: https?:\/\//m.test(robots)) err('/robots.txt', 'no absolute Sitemap line');
 
 // Placeholders still in use (the values src/config/site.ts falls back to)
-const PLACEHOLDER = { siteUrl: 'https://genoa-systems.example', whatsapp: '9647000000000', email: 'info@genoa-systems.example' };
+const PLACEHOLDER = { siteUrl: 'https://genoa-systems.example', email: 'info@genoa-systems.example' };
 const all = htmlFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
 const placeholderNotes = [];
 if (all.includes(`href="${PLACEHOLDER.siteUrl}/`)) placeholderNotes.push(`SITE_URL is a placeholder (${PLACEHOLDER.siteUrl})`);
 if (all.includes(PLACEHOLDER.email)) placeholderNotes.push(`CONTACT_EMAIL is a placeholder (${PLACEHOLDER.email})`);
-if (all.includes(`wa.me/${PLACEHOLDER.whatsapp}`)) placeholderNotes.push(`WHATSAPP_NUMBER is a placeholder (${PLACEHOLDER.whatsapp})`);
 if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOINDEX=true: STAGING build, search engines are blocked (unset it for production)');
 
 // dist/_headers as Cloudflare Pages and Netlify read it: rules, each a URL pattern followed by its indented
@@ -266,10 +265,7 @@ if (production) {
     else if (host && notProductionHost(host)) fail(`SITE_URL host ${host} is not a production address`);
   }
 
-  const whatsapp = env('WHATSAPP_NUMBER');
-  if (!whatsapp) fail('WHATSAPP_NUMBER is not set');
-  else if (whatsapp === PLACEHOLDER.whatsapp) fail(`WHATSAPP_NUMBER is the placeholder ${PLACEHOLDER.whatsapp}`);
-  else if (!/^\d+$/.test(whatsapp)) fail(`WHATSAPP_NUMBER must be digits only, in international format (964...): ${whatsapp}`);
+  // The phone and WhatsApp number is fixed in src/config/site.ts (mainPhone), not a build variable.
 
   const email = env('CONTACT_EMAIL');
   const emailHost = email.split('@')[1] ?? '';
