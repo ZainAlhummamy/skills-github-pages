@@ -23,6 +23,12 @@ export const ui = {
   contact: { ar: 'تواصل معنا', en: 'Contact' },
   faq: { ar: 'الأسئلة الشائعة', en: 'FAQ' },
   bookDemo: { ar: 'احجز عرضاً توضيحياً', en: 'Book a demo' },
+  /** The contact bar at the top of every page (CallBar.astro). */
+  callBar: { ar: 'رقم التواصل', en: 'Contact number' },
+  callBarLabel: { ar: 'للتواصل والاستفسار:', en: 'Call us:' },
+  callBarCta: { ar: 'اتصل الآن', en: 'Call now' },
+  /** Before the main number on a call button (contact page), e.g. «اتصل على 07714487455». */
+  callOn: { ar: 'اتصل على', en: 'Call' },
   whatsapp: { ar: 'راسلنا على واتساب', en: 'Message us on WhatsApp' },
   whatsappPrefill: {
     ar: 'مرحباً، أرغب بمعرفة المزيد عن برامج Genoa.',
@@ -34,6 +40,18 @@ export const ui = {
   inShort: { ar: 'باختصار', en: 'In short' },
   keyFacts: { ar: 'معلومات سريعة', en: 'Key facts' },
   optionalBadge: { ar: 'ميزة اختيارية', en: 'Optional feature' },
+  /** A feature of Wathiqa's Network edition (Feature.network); part of every Network licence (owner, 1 Dec 2026). */
+  networkBadge: { ar: 'نسخة الشبكة', en: 'Network edition' },
+  networkNote: {
+    ar: 'هذه الميزة جزء من نسخة الشبكة من «وثيقة»، ومشمولة في كل ترخيص لنسخة الشبكة.',
+    en: 'This feature is part of the Wathiqa Network edition and is included in every Network licence.',
+  },
+  /** Wathiqa's free trial (30 days, one PC, up to 500 pages), requested on WhatsApp. */
+  wathiqaTrial: { ar: 'اطلب نسخة تجريبية مجانية لمدة 30 يوماً', en: 'Request a free 30-day trial' },
+  wathiqaTrialPrefill: {
+    ar: 'مرحباً، أرغب بتجربة نظام «وثيقة» للأرشفة الإلكترونية مجاناً لمدة 30 يوماً.',
+    en: 'Hello, I would like the free 30-day trial of the Wathiqa electronic archive.',
+  },
   optionalNote: {
     ar: 'هذه ميزة اختيارية: معطّلة افتراضياً، وتُفعَّل لكل شركة على حدة عند الحاجة.',
     en: 'This is an optional feature: it is off by default and is switched on per organisation when needed.',
@@ -80,8 +98,8 @@ export const ui = {
   footerTagline: {
     // Follows the company introduction (companyIntro, src/config/site.ts) in the footer. The two products are
     // Academic Accountant's (the owner, 16 Nov 2026): Genoa Systems offers them, it is not said to develop them.
-    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي.',
-    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant.',
+    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي، و«وثيقة» للأرشفة الإلكترونية.',
+    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant, and Wathiqa, an electronic archive.',
   },
   footerProducts: { ar: 'المنتجات', en: 'Products' },
   footerCompany: { ar: 'الشركة', en: 'Company' },

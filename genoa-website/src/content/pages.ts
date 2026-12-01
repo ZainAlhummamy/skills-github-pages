@@ -1,5 +1,5 @@
 import type { L, PageMeta, Section } from './types';
-import { companyIntro } from '../config/site';
+import { companyIntro, mainPhone } from '../config/site';
 
 /* Copy for the shared pages: home, security and backups, about, contact, 404.
  * Rules: see CONTENT-GUIDE.md. Sentences that go beyond the confirmed product
@@ -14,9 +14,11 @@ export interface HomeAnswer {
   lead: string;
   companies: string;
   government: string;
+  /** Wathiqa, Genoa Systems' own product (the owner, 1 Dec 2026), after the two accounting products. */
+  wathiqa: string;
 }
 
-const joinAnswer = (a: HomeAnswer): string => [a.lead, a.companies, a.government].join(' ');
+const joinAnswer = (a: HomeAnswer): string => [a.lead, a.companies, a.government, a.wathiqa].join(' ');
 
 const homeAnswer: L<HomeAnswer> = {
   ar: {
@@ -26,6 +28,7 @@ const homeAnswer: L<HomeAnswer> = {
       'Genoa نظام محاسبي عراقي للشركات، يعتمد دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفق معايير IFRS، ويجمع الحسابات وإدارة المخازن والمبيعات والمشتريات وذمم الزبائن والمجهزين مع أعمارها. وفيه مساعد ذكي يعمل بالذكاء الاصطناعي وإضافة فاتورة مباشرة من صورتها.',
     government:
       'وGenoa Gov نظام محاسبي حكومي لأقسام الحسابات في الدوائر الحكومية العراقية، يغطي المستندات ومنها مستند الصرف (سند الصرف)، وسلسلة المصادقة والموازنة والصكوك والغلق الشهري والسنوي.',
+    wathiqa: 'وتقدّم Genoa Systems أيضاً «وثيقة»، نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات: يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر، ويجد الكتاب بكلمة من داخله.',
   },
   en: {
     lead: `${companyIntro('en')} offering two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant.`,
@@ -33,6 +36,7 @@ const homeAnswer: L<HomeAnswer> = {
       'Genoa is for companies: it uses the Unified Accounting System chart of accounts, can prepare IFRS-based financial statements, and brings together accounting, inventory, sales and purchasing, and customer and supplier ledgers with ageing. It also has an AI assistant and can add an invoice directly from an image.',
     government:
       'Genoa Gov is for the accounts sections of Iraqi government departments and covers vouchers, including payment vouchers, with multi-user approval, budgets and allocation checks, cheques, and month-end and year-end closing.',
+    wathiqa: "Genoa Systems also offers Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies: it scans letters and reads their Arabic text, registers incoming and outgoing letters, and finds a letter by a word inside it.",
   },
 };
 
@@ -46,6 +50,8 @@ export interface HomeContent extends PageMeta {
     companies: { heading: string; body: string; cta: string };
     government: { heading: string; body: string; cta: string };
   };
+  /** The Wathiqa section after the two accounting products' cards. */
+  wathiqa: { heading: string; body: string; cta: string };
   compare: {
     heading: string;
     intro: string;
@@ -87,6 +93,11 @@ export const home: L<HomeContent> = {
         body: 'Genoa Gov برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية العراقية. تمر المستندات فيه بسلسلة مصادقة يشارك فيها أكثر من مستخدم، ويُحفظ كل تعديل على مستند مرحَّل في سجل تدقيق كامل. ويتضمن الموازنة والتحقق من التخصيصات، والصكوك، والغلق الشهري والسنوي، ومكتبة للتشريعات، وقاعدة بيانات مستقلة لكل دائرة.',
         cta: 'تعرّف على Genoa Gov',
       },
+    },
+    wathiqa: {
+      heading: 'ما هو «وثيقة»؟',
+      body: '«وثيقة» نظام أرشفة إلكترونية عربي من Genoa Systems للدوائر الحكومية والشركات. يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر مع المرفقات، ويجد الكتاب بكلمة من داخله، ويعمل على حواسيب الجهة دون إنترنت بعد تفعيل الترخيص. وله نسخة تجريبية مجانية لمدة 30 يوماً.',
+      cta: 'تعرّف على «وثيقة»',
     },
     compare: {
       heading: 'أيّ البرنامجين يناسب جهتك؟',
@@ -171,6 +182,11 @@ export const home: L<HomeContent> = {
         body: 'Genoa Gov is government accounting software for the accounts sections of Iraqi government departments. Vouchers go through an approval workflow involving more than one user, and every amendment to a posted voucher is kept in a full audit trail. It also covers budgets and allocation checks, cheques, month-end and year-end closing, a legislation library, and a separate database for each office.',
         cta: 'Explore Genoa Gov',
       },
+    },
+    wathiqa: {
+      heading: 'What is Wathiqa?',
+      body: 'Wathiqa (وثيقة) is an Arabic electronic archive by Genoa Systems for government departments and companies. It scans letters and reads their Arabic text, registers incoming and outgoing letters with their attachments, finds a letter by a word inside it, and runs on the organisation\'s own computers offline once the licence is activated. It has a free 30-day trial.',
+      cta: 'Discover Wathiqa',
     },
     compare: {
       heading: 'Which product fits your organisation?',
@@ -378,7 +394,7 @@ export const about: L<ArticleContent> = {
     title: 'عن Genoa Systems | برامج محاسبة للسوق العراقي',
     description: `${companyIntro('ar')}، تقدّم Genoa، برنامج محاسبة ومخازن للشركات، وGenoa Gov، برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية.`,
     h1: 'عن Genoa Systems',
-    answer: `${companyIntro('ar')}، تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa للشركات، وGenoa Gov لأقسام الحسابات في الدوائر الحكومية. يركّز البرنامجان على العمل اليومي للمحاسب في العراق: المستندات والقيود، والمخازن والذمم، والموازنة والصكوك، والغلق في نهاية الفترة.`,
+    answer: `${companyIntro('ar')}، تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa للشركات، وGenoa Gov لأقسام الحسابات في الدوائر الحكومية. يركّز البرنامجان على العمل اليومي للمحاسب في العراق: المستندات والقيود، والمخازن والذمم، والموازنة والصكوك، والغلق في نهاية الفترة. وتقدّم Genoa Systems أيضاً «وثيقة»، نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات: يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر، ويجد الكتاب بكلمة من داخله.`,
     sections: [
       {
         heading: 'ماذا تقدّم Genoa Systems؟',
@@ -417,7 +433,7 @@ export const about: L<ArticleContent> = {
     title: 'About Genoa Systems | Accounting Software for Iraq',
     description: `${companyIntro('en')} that offers Genoa, accounting and inventory software for companies, and Genoa Gov, government accounting software.`,
     h1: 'About Genoa Systems',
-    answer: `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, for companies, and Genoa Gov, for the accounts sections of government departments. Both focus on the day-to-day work of accountants in Iraq: vouchers and journal entries, stock and balances, budgets and cheques, and closing at the end of each period.`,
+    answer: `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, for companies, and Genoa Gov, for the accounts sections of government departments. Both focus on the day-to-day work of accountants in Iraq: vouchers and journal entries, stock and balances, budgets and cheques, and closing at the end of each period. Genoa Systems also offers Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies: it scans letters and reads their Arabic text, registers incoming and outgoing letters, and finds a letter by a word inside it.`,
     sections: [
       {
         heading: 'What does Genoa Systems offer?',
@@ -506,10 +522,10 @@ export const contact: L<ContactContent> = {
   ar: {
     title: 'احجز عرضاً توضيحياً لـ Genoa أو Genoa Gov | Genoa Systems',
     description:
-      'اطلب عرضاً توضيحياً لبرنامج Genoa للشركات أو Genoa Gov للدوائر الحكومية. املأ النموذج أو راسلنا مباشرة على واتساب وسنتواصل معك لتحديد موعد.',
+      `اطلب عرضاً توضيحياً لبرنامج Genoa للشركات أو Genoa Gov للدوائر الحكومية. اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج وسنتواصل معك.`,
     h1: 'احجز عرضاً توضيحياً',
     answer:
-      'لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov، املأ النموذج في هذه الصفحة أو راسلنا على واتساب. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك.',
+      `لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov، اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج في هذه الصفحة. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك. ولنظام «وثيقة» للأرشفة الإلكترونية نسخة تجريبية مجانية لمدة 30 يوماً، اطلبها بالطريقة نفسها.`,
     formHeading: 'نموذج طلب العرض',
     fields: {
       name: 'الاسم الكامل',
@@ -525,6 +541,7 @@ export const contact: L<ContactContent> = {
       products: [
         { value: 'genoa', label: 'Genoa للشركات' },
         { value: 'genoa-gov', label: 'Genoa Gov للدوائر الحكومية' },
+        { value: 'wathiqa', label: 'وثيقة للأرشفة الإلكترونية' },
         { value: 'unsure', label: 'لست متأكداً بعد' },
       ],
       productNone: 'اختر البرنامج',
@@ -541,7 +558,7 @@ export const contact: L<ContactContent> = {
     privacy:
       'نستخدم هذه المعلومات للتواصل معك بشأن العرض التوضيحي فقط. لا يحفظ هذا الموقع بياناتك ولا يشاركها مع أي جهة.',
     noscript:
-      'يحتاج إرسال النموذج إلى تفعيل JavaScript. يمكنك بدلاً من ذلك مراسلتنا مباشرة على واتساب أو البريد الإلكتروني.',
+      `يحتاج إرسال النموذج إلى تفعيل JavaScript. يمكنك بدلاً من ذلك الاتصال بنا أو مراسلتنا على واتساب على الرقم ${mainPhone.local}، أو على البريد الإلكتروني.`,
     statusOpening: 'جارٍ فتح واتساب مع رسالة جاهزة. اضغط «إرسال» في واتساب لإكمال الطلب.',
     errorLabel: 'خطأ',
     errors: {
@@ -554,7 +571,7 @@ export const contact: L<ContactContent> = {
     },
     waMessageIntro: 'طلب عرض توضيحي من موقع Genoa',
     directHeading: 'تفضّل التواصل المباشر؟',
-    directBody: 'راسلنا على واتساب أو البريد الإلكتروني، واذكر اسم جهتك والبرنامج الذي يهمّك.',
+    directBody: `اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو على البريد الإلكتروني، واذكر اسم جهتك والبرنامج الذي يهمّك.`,
     emailLabel: 'البريد الإلكتروني',
     nextHeading: 'ماذا يحدث بعد إرسال الطلب؟',
     nextSteps: [
@@ -566,10 +583,10 @@ export const contact: L<ContactContent> = {
   en: {
     title: 'Book a Demo of Genoa or Genoa Gov | Genoa Systems',
     description:
-      'Request a demo of Genoa for companies or Genoa Gov for government departments. Fill in the form or message us on WhatsApp and we will arrange a time.',
+      `Request a demo of Genoa for companies or Genoa Gov for government departments. Call or WhatsApp us on ${mainPhone.local}, or fill in the form and we will arrange a time.`,
     h1: 'Book a demo of Genoa or Genoa Gov',
     answer:
-      'To book a demo of Genoa or Genoa Gov, fill in the form on this page or message us on WhatsApp. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department.',
+      `To book a demo of Genoa or Genoa Gov, call or WhatsApp us on ${mainPhone.local}, or fill in the form on this page. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department. Wathiqa, our electronic archive, also has a free 30-day trial: ask for it the same way.`,
     formHeading: 'Demo request form',
     fields: {
       name: 'Full name',
@@ -585,6 +602,7 @@ export const contact: L<ContactContent> = {
       products: [
         { value: 'genoa', label: 'Genoa for companies' },
         { value: 'genoa-gov', label: 'Genoa Gov for government' },
+        { value: 'wathiqa', label: 'Wathiqa electronic archive' },
         { value: 'unsure', label: 'Not sure yet' },
       ],
       productNone: 'Choose a product',
@@ -601,7 +619,7 @@ export const contact: L<ContactContent> = {
     privacy:
       'We use these details only to contact you about the demo. This website does not store your details or share them with anyone.',
     noscript:
-      'Sending this form needs JavaScript. You can message us directly on WhatsApp or by email instead.',
+      `Sending this form needs JavaScript. You can call or WhatsApp us on ${mainPhone.local}, or email us, instead.`,
     statusOpening: 'Opening WhatsApp with a ready-made message. Press “Send” in WhatsApp to complete your request.',
     errorLabel: 'Error',
     errors: {
@@ -614,7 +632,7 @@ export const contact: L<ContactContent> = {
     },
     waMessageIntro: 'Demo request from the Genoa website',
     directHeading: 'Prefer to contact us directly?',
-    directBody: 'Message us on WhatsApp or by email and tell us your organisation and the product you are interested in.',
+    directBody: `Call or WhatsApp us on ${mainPhone.local}, or email us, and tell us your organisation and the product you are interested in.`,
     emailLabel: 'Email',
     nextHeading: 'What happens after you send the request?',
     nextSteps: [

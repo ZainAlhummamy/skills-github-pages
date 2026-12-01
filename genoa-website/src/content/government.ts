@@ -8,6 +8,21 @@ import type { Product } from './types';
 export const government: Product = {
   id: 'government',
   brand: 'Genoa Gov',
+  family: 'accounting',
+  label: { ar: 'Genoa Gov للدوائر الحكومية', en: 'Genoa Gov for government' },
+  nav: { ar: { name: 'Genoa Gov', sub: 'للدوائر الحكومية' }, en: { name: 'Genoa Gov', sub: 'for government' } },
+  heroShots: { front: 'government-overview', back: 'government-vouchers-approval' },
+  crossSell: {
+    to: 'companies',
+    heading: { ar: 'تبحث عن برنامج محاسبة ومخازن لشركة؟', en: 'Looking for accounting and inventory software for a company?' },
+  },
+  accent: '#0b6e63',
+  schema: {
+    idSlug: 'genoa-gov',
+    alternateName: { ar: ['نظام Genoa Gov المحاسبي الحكومي', 'برنامج Genoa Gov للمحاسبة الحكومية'], en: ['Genoa Gov government accounting system'] },
+    subCategory: { ar: 'نظام محاسبي حكومي (برنامج محاسبة حكومية)', en: 'Government accounting software' },
+    audience: { ar: 'أقسام الحسابات في الدوائر الحكومية العراقية', en: 'Accounts sections of Iraqi government departments' },
+  },
 
   overview: {
     ar: {

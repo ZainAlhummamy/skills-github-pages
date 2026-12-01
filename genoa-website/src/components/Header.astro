@@ -2,17 +2,17 @@
 import type { Lang } from '../content/types';
 import { t, otherLang } from '../i18n/ui';
 import { path, swapLang } from '../lib/routes';
+import { productList } from '../content';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 interface Props { lang: Lang; pathname: string; hasAlternate?: boolean; }
 const { lang, pathname, hasAlternate = true } = Astro.props;
 const other = otherLang(lang);
-// The two products as their name over a short "for whom" line, so the row still fits with Academic Accountant (the
-// office whose work they are) beside them. The space between the two spans keeps the accessible name
-// "Genoa for companies" / "Genoa للشركات".
+// The products as their name over a short "for whom" line (Product.nav), so the row still fits with Academic
+// Accountant beside them. The space between the two spans keeps the accessible name "Genoa for companies" /
+// "Genoa للشركات".
 const links: { href: string; label: string; sub?: string }[] = [
-  { href: path(lang, 'companies'), label: 'Genoa', sub: t('navCompaniesSub', lang) },
-  { href: path(lang, 'government'), label: 'Genoa Gov', sub: t('navGovSub', lang) },
+  ...productList.map((p) => ({ href: path(lang, p.id), label: p.nav[lang].name, sub: p.nav[lang].sub })),
   { href: path(lang, 'academic-accountant'), label: t('academicAccountant', lang) },
   { href: path(lang, 'security-backups'), label: t('securityShort', lang) },
   { href: path(lang, 'about'), label: t('about', lang) },

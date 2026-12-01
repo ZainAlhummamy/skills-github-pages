@@ -5,6 +5,7 @@ import type { Lang } from '../content/types';
 import { dir, ogLocale, otherLang, t } from '../i18n/ui';
 import { abs, alternates } from '../lib/routes';
 import { site } from '../config/site';
+import CallBar from '../components/CallBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -93,6 +94,7 @@ const robots = site.noindex
   <body>
     <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">{t('skipToContent', lang)}</a>
+    <CallBar lang={lang} />
     <Header lang={lang} pathname={pathname} hasAlternate={hasAlternate} />
     <main id="main" tabindex="-1">
       <slot />

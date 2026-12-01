@@ -6,14 +6,14 @@ import FaqList from '../../../components/FaqList.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Icon from '../../../components/Icon.astro';
 import { LANGS, type Lang, type ProductId } from '../../../content/types';
-import { products } from '../../../content';
+import { products, productList } from '../../../content';
 import { t } from '../../../i18n/ui';
 import { abs, path } from '../../../lib/routes';
 import { pageGraph } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
-    (['companies', 'government'] as ProductId[]).map((product) => ({ params: { lang, product } })),
+    productList.map((p) => ({ params: { lang, product: p.id } })),
   );
 }
 const lang = Astro.params.lang as Lang;
@@ -41,7 +41,7 @@ const jsonld = pageGraph({
   <section class="page-hero" data-product={productId}>
     <div class="container">
       <Breadcrumbs lang={lang} items={crumbs} />
-      <span class="eyebrow">{p.brand}</span>
+      <span class="eyebrow">{p.overview[lang].productName}</span>
       <h1>{faq.h1}</h1>
       <AnswerBox lang={lang} text={faq.answer} />
     </div>
@@ -68,7 +68,7 @@ const jsonld = pageGraph({
         </nav>
         <div class="btn-row" style="flex-direction:column">
           <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
-          <a class="btn btn-ghost" href={path(lang, productId)}>{t('productOverview', lang)} {p.brand}</a>
+          <a class="btn btn-ghost" href={path(lang, productId)}>{t('productOverview', lang)} {p.overview[lang].productName}</a>
           <a class="btn btn-ghost" href={path(lang, 'security-backups')}><Icon name="shield" />{t('security', lang)}</a>
         </div>
       </aside>

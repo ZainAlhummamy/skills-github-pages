@@ -30,9 +30,7 @@ const c = aaContactBlock[lang];
         <dt><Icon name="whatsapp" />WhatsApp</dt>
         <dd><a href={`https://wa.me/${aaOffice.whatsapp}`} rel="noopener" target="_blank">{c.whatsapp}</a></dd>
       </div>
-    ) : (
-      <Fragment set:html="<!-- TODO(Zain): confirm which number is on WhatsApp (aaOffice.whatsapp, src/content/academic-accountant.ts); a wa.me link appears here then. -->" />
-    )}
+    ) : null}
     <div>
       <dt>{c.followLabel}</dt>
       <dd><AaSocial lang={lang} /></dd>

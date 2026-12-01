@@ -9,6 +9,22 @@ import { aiFeatures } from './companies-ai';
 export const companies: Product = {
   id: 'companies',
   brand: 'Genoa',
+  family: 'accounting',
+  label: { ar: 'Genoa للشركات', en: 'Genoa for companies' },
+  nav: { ar: { name: 'Genoa', sub: 'للشركات' }, en: { name: 'Genoa', sub: 'for companies' } },
+  heroShots: { front: 'companies-overview', back: 'companies-customer-supplier-ledgers' },
+  crossSell: {
+    to: 'government',
+    heading: { ar: 'تبحث عن برنامج لقسم حسابات في دائرة حكومية؟', en: 'Looking for software for a government accounts section?' },
+  },
+  accent: '#1746a2',
+  schema: {
+    idSlug: 'genoa',
+    // The other names people search for (Arabic: نظام محاسبي / برنامج محاسبي).
+    alternateName: { ar: ['نظام Genoa المحاسبي', 'برنامج Genoa المحاسبي'], en: ['Genoa accounting system', 'Genoa accounting software'] },
+    subCategory: { ar: 'نظام محاسبي للشركات (برنامج محاسبة ومخازن)', en: 'Accounting and inventory software for companies' },
+    audience: { ar: 'الشركات في العراق', en: 'Companies in Iraq' },
+  },
 
   overview: {
     ar: {

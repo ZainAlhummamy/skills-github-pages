@@ -1,0 +1,116 @@
+---
+/**
+ * The contact number at the very top of every page, above the header (owner, 1 Dec 2026). The whole bar is one tel:
+ * link. It scrolls away with the page; the header under it stays on screen. The number is written as one unbroken run
+ * of digits so it reads the same in right-to-left text and when an assistant quotes it (mainPhone, src/config/site.ts).
+ */
+import type { Lang } from '../content/types';
+import { t } from '../i18n/ui';
+import { mainPhone } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<aside class="call-bar" aria-label={t('callBar', lang)}>
+  <div class="container call-bar-inner">
+    <a class="call-bar-link" href={`tel:${mainPhone.e164}`}>
+      <span class="call-bar-icon"><Icon name="phone" /></span>
+      <span class="call-bar-label">{t('callBarLabel', lang)}</span>
+      <span class="call-bar-number" dir="ltr">{mainPhone.local}</span>
+      <span class="call-bar-cta">{t('callBarCta', lang)}</span>
+    </a>
+  </div>
+</aside>
+<style>
+  /* Academic Accountant's navy and gold (the number is also the office's): gold-light on navy is 7.97:1. */
+  .call-bar {
+    background: linear-gradient(90deg, #001b38, #012c56 50%, #001b38);
+    border-bottom: 3px solid #b79244;
+    color: #fff;
+  }
+  .call-bar-inner {
+    display: flex;
+    justify-content: center;
+  }
+  .call-bar-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.7rem;
+    min-height: 3.25rem;
+    padding-block: 0.35rem;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .call-bar-link:focus-visible {
+    outline: 3px solid #d9c274;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  .call-bar-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: #d9c274;
+    color: #001b38;
+  }
+  .call-bar-icon :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .call-bar-label {
+    font-size: 1rem;
+  }
+  .call-bar-number {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-size: 1.45rem;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: #d9c274;
+    white-space: nowrap;
+  }
+  .call-bar-cta {
+    padding: 0.2rem 0.9rem;
+    border: 1px solid #d9c274;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: #d9c274;
+  }
+  .call-bar-link:hover .call-bar-cta {
+    background: #d9c274;
+    color: #001b38;
+  }
+  .call-bar-link:hover .call-bar-number {
+    color: #fff;
+  }
+  /* Phones: the call button is the bar itself, so the pill goes and the number keeps its size. */
+  @media (max-width: 27rem) {
+    .call-bar-cta {
+      display: none;
+    }
+    .call-bar-label {
+      font-size: 0.92rem;
+    }
+  }
+  /* A ring around the phone icon, three times, so the bar is noticed; none for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .call-bar-icon {
+      animation: call-ring 1.6s ease-out 0.6s 3;
+    }
+  }
+  @keyframes call-ring {
+    from {
+      box-shadow: 0 0 0 0 rgb(217 194 116 / 65%);
+    }
+    to {
+      box-shadow: 0 0 0 0.75rem rgb(217 194 116 / 0%);
+    }
+  }
+</style>

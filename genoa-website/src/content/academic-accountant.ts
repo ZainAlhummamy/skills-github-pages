@@ -37,10 +37,10 @@ export const aaOffice = {
   /** Technical consulting and IT services (owner, 16 Nov 2026). */
   itPhones: [{ e164: '+9647714487455', local: '07714487455', intl: '+964 771 448 7455' }],
   /**
-   * WhatsApp number, digits only (9647…), for a wa.me link on the hub's contact section.
-   * TODO(Zain): confirm which of the numbers (if any) is on WhatsApp. Empty: no WhatsApp link is shown.
+   * WhatsApp number, digits only (9647…), for a wa.me link on the hub's contact section: 07714487455, the site's main
+   * number (owner, 1 Dec 2026). Whether the two accounting numbers are on WhatsApp is not known.
    */
-  whatsapp: '',
+  whatsapp: '9647714487455',
   /** The office's own profiles (its sameAs). Not Genoa Systems' profiles: see the TODO at the top. */
   profiles: {
     facebook: 'https://www.facebook.com/profile.php?id=61588939000014',

@@ -132,7 +132,7 @@ for (const file of htmlFiles) {
   const depth = p.split('/').filter(Boolean).length;
   for (const t of ['Organization', 'WebSite']) if (!types.has(t)) err(p, `JSON-LD missing ${t}`);
   if (depth > 1 && !types.has('BreadcrumbList')) err(p, 'JSON-LD missing BreadcrumbList');
-  if (/\/(companies|government)\//.test(p) && !types.has('SoftwareApplication')) err(p, 'JSON-LD missing SoftwareApplication');
+  if (/\/(companies|government|wathiqa)\//.test(p) && !types.has('SoftwareApplication')) err(p, 'JSON-LD missing SoftwareApplication');
   if (/\/faq\/$/.test(p) && !types.has('FAQPage')) err(p, 'JSON-LD missing FAQPage');
   // Academic Accountant pages: the office's own node, never a product's; the hub carries its FAQ.
   if (/^\/(ar|en)\/academic-accountant\//.test(p)) {
@@ -195,13 +195,106 @@ const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'r
 if (!/^Sitemap: https?:\/\//m.test(robots)) err('/robots.txt', 'no absolute Sitemap line');
 
 // Placeholders still in use (the values src/config/site.ts falls back to)
-const PLACEHOLDER = { siteUrl: 'https://genoa-systems.example', whatsapp: '9647000000000', email: 'info@genoa-systems.example' };
+const PLACEHOLDER = { siteUrl: 'https://genoa-systems.example', email: 'info@genoa-systems.example' };
 const all = htmlFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
 const placeholderNotes = [];
 if (all.includes(`href="${PLACEHOLDER.siteUrl}/`)) placeholderNotes.push(`SITE_URL is a placeholder (${PLACEHOLDER.siteUrl})`);
 if (all.includes(PLACEHOLDER.email)) placeholderNotes.push(`CONTACT_EMAIL is a placeholder (${PLACEHOLDER.email})`);
-if (all.includes(`wa.me/${PLACEHOLDER.whatsapp}`)) placeholderNotes.push(`WHATSAPP_NUMBER is a placeholder (${PLACEHOLDER.whatsapp})`);
 if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOINDEX=true: STAGING build, search engines are blocked (unset it for production)');
+
+// Wathiqa (docs/superpowers/specs/2026-12-01-wathiqa-product-design.md): the owner's rules of 1 Dec 2026 as checks.
+{
+  const WQ_SLUGS = ['', 'incoming-outgoing', 'arabic-ocr', 'search', 'referrals', 'permissions', 'backup-audit', 'faq'];
+  const NETWORK_BADGE = { ar: 'نسخة الشبكة', en: 'Network edition' };
+  const mainText = (html) =>
+    decode(
+      (html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '')
+        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' '),
+    );
+  const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const readDist = (rel) => (existsSync(join(dist, rel)) ? readFileSync(join(dist, rel), 'utf8') : '');
+
+  // Fingerprint and face login are left out everywhere (owner, 1 Dec 2026): pages, JSON-LD, llms files.
+  const BIOMETRIC = /بصمة|fingerprint|windows hello/i;
+  for (const f of [...htmlFiles, join(dist, 'llms.txt'), join(dist, 'llms-full.txt')]) {
+    if (existsSync(f) && BIOMETRIC.test(readFileSync(f, 'utf8'))) err(toUrlPath(f), 'no-biometrics: mentions fingerprint or face (Windows Hello) login');
+  }
+
+  for (const lang of ['ar', 'en']) {
+    for (const slug of WQ_SLUGS) {
+      const rel = join(lang, 'wathiqa', slug, 'index.html');
+      const page = `/${lang}/wathiqa/${slug ? `${slug}/` : ''}`;
+      const html = readDist(rel);
+      if (!html) {
+        err(page, 'wathiqa-pages: page missing');
+        continue;
+      }
+      const text = mainText(html);
+      // Wathiqa is Genoa Systems' product only, not Academic Accountant's.
+      if (/المحاسب الأكاديمي|Academic Accountant/.test(text)) err(page, 'wathiqa-not-aa: names Academic Accountant');
+      if (jsonLd(html).some((b) => b.includes('#academic-accountant'))) err(page, 'wathiqa-not-aa: Academic Accountant in its JSON-LD');
+      // Arabic pages call the product «وثيقة»: a Latin brand inside an Arabic sentence is reordered by right-to-left text.
+      if (lang === 'ar' && /\bWathiqa\b/.test(text)) err(page, 'wathiqa-arabic-name: Latin "Wathiqa" in an Arabic page');
+    }
+    const overview = readDist(join(lang, 'wathiqa', 'index.html'));
+    if (overview) {
+      const node = jsonLd(overview)
+        .flatMap((b) => JSON.parse(b)['@graph'] ?? [])
+        .find((n) => String(n['@id'] ?? '').endsWith('#software-wathiqa'));
+      if (!node) err(`/${lang}/wathiqa/`, 'wathiqa-node: no #software-wathiqa SoftwareApplication');
+      else {
+        if (!node.operatingSystem) err(`/${lang}/wathiqa/`, 'wathiqa-node: no operatingSystem');
+        if (!String(node.creator?.['@id'] ?? '').endsWith('/#organization')) err(`/${lang}/wathiqa/`, 'wathiqa-node: creator is not Genoa Systems');
+      }
+      if (!mainText(overview).includes(NETWORK_BADGE[lang])) err(`/${lang}/wathiqa/`, 'wathiqa-network-label: the referrals card has no Network edition badge');
+    }
+  }
+  // Wathiqa across the site: the company's description, the menu, the home page, the contact form and llms.txt.
+  const INTRO = { ar: 'Genoa Systems شركة عراقية لبرمجيات المحاسبة', en: 'Genoa Systems is an Iraqi accounting-software company' };
+  const WQ_NAME = { ar: 'وثيقة', en: 'Wathiqa' };
+  for (const lang of ['ar', 'en']) {
+    const home = readDist(join(lang, 'index.html'));
+    const org = jsonLd(home)
+      .flatMap((b) => JSON.parse(b)['@graph'] ?? [])
+      .find((n) => n['@type'] === 'Organization');
+    const description = String(org?.description ?? '');
+    if (!description.includes(WQ_NAME[lang])) err(`/${lang}/`, 'wathiqa-org: the Organization description does not name Wathiqa');
+    if (!description.startsWith(INTRO[lang])) err(`/${lang}/`, 'wathiqa-org: the Organization description no longer starts with the company introduction');
+    const homeMain = home.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '';
+    for (const slug of WQ_SLUGS.filter((x) => x !== 'faq')) {
+      const href = `/${lang}/wathiqa/${slug ? `${slug}/` : ''}`;
+      if (!homeMain.includes(`href="${href}"`)) err(`/${lang}/`, `wathiqa-home: no link to ${href}`);
+    }
+    if (!/<option value="wathiqa"/.test(readDist(join(lang, 'contact', 'index.html')))) err(`/${lang}/contact/`, 'wathiqa-contact: no Wathiqa choice in the form');
+  }
+  for (const f of htmlFiles) {
+    const p = toUrlPath(f);
+    const lang = p.split('/')[1];
+    if (!['ar', 'en'].includes(lang)) continue;
+    const header = readFileSync(f, 'utf8').match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? '';
+    if (!header.includes(`href="/${lang}/wathiqa/"`)) err(p, 'wathiqa-nav: the header has no Wathiqa link');
+  }
+  if (!/\n## Wathiqa/.test(readDist('llms.txt'))) err('/llms.txt', 'wathiqa-llms: no Wathiqa section');
+  // Real screenshots of Wathiqa (from the owner's promo video, demo data): three distinct screens, described in both languages.
+  const shots = JSON.parse(readFileSync(join(root, 'src/content/screenshots.json'), 'utf8'));
+  const sizes = new Set();
+  for (const key of ['wathiqa-incoming-outgoing', 'wathiqa-arabic-ocr', 'wathiqa-search']) {
+    const shot = shots[key];
+    if (!shot) {
+      err('src/content/screenshots.json', `wathiqa-shots: no real screenshot ${key}`);
+      continue;
+    }
+    if (!shot.alt?.ar || !shot.alt?.en) err('src/content/screenshots.json', `wathiqa-shots: ${key} has no Arabic and English description`);
+    const file = join(dist, shot.src);
+    if (existsSync(file)) sizes.add(statSync(file).size);
+  }
+  if (sizes.size && sizes.size < 3) err('src/content/screenshots.json', 'wathiqa-shots: two Wathiqa screenshots are the same image');
+  if (!readDist('llms-full.txt').includes(`(${NETWORK_BADGE.ar})`) || !readDist('llms-full.txt').includes(`(${NETWORK_BADGE.en})`)) {
+    err('/llms-full.txt', 'wathiqa-network-label: the referrals feature is not marked Network edition');
+  }
+}
 
 // dist/_headers as Cloudflare Pages and Netlify read it: rules, each a URL pattern followed by its indented
 // "Name: value" lines. Checked one rule at a time, so one rule's headers never stand in for another's.
@@ -266,10 +359,7 @@ if (production) {
     else if (host && notProductionHost(host)) fail(`SITE_URL host ${host} is not a production address`);
   }
 
-  const whatsapp = env('WHATSAPP_NUMBER');
-  if (!whatsapp) fail('WHATSAPP_NUMBER is not set');
-  else if (whatsapp === PLACEHOLDER.whatsapp) fail(`WHATSAPP_NUMBER is the placeholder ${PLACEHOLDER.whatsapp}`);
-  else if (!/^\d+$/.test(whatsapp)) fail(`WHATSAPP_NUMBER must be digits only, in international format (964...): ${whatsapp}`);
+  // The phone and WhatsApp number is fixed in src/config/site.ts (mainPhone), not a build variable.
 
   const email = env('CONTACT_EMAIL');
   const emailHost = email.split('@')[1] ?? '';

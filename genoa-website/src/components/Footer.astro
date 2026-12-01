@@ -22,13 +22,13 @@ const year = new Date().getFullYear();
       </div>
       {productList.map((p) => (
         <nav aria-labelledby={`footer-${p.id}`}>
-          <h2 id={`footer-${p.id}`}>{p.id === 'companies' ? t('companies', lang) : t('government', lang)}</h2>
+          <h2 id={`footer-${p.id}`}>{p.label[lang]}</h2>
           <ul>
-            <li><a href={path(lang, p.id)}>{t('productOverview', lang)} {p.brand}</a></li>
+            <li><a href={path(lang, p.id)}>{t('productOverview', lang)} {p.overview[lang].productName}</a></li>
             {p.features.map((f) => (
               <li><a href={path(lang, p.id, f.slug)}>{f.content[lang].navLabel}</a></li>
             ))}
-            <li><a href={path(lang, p.id, 'faq')}>{t('faq', lang)}: {p.brand}</a></li>
+            <li><a href={path(lang, p.id, 'faq')}>{t('faq', lang)}: {p.overview[lang].productName}</a></li>
           </ul>
         </nav>
       ))}

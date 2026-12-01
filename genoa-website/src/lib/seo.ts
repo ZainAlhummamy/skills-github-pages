@@ -17,7 +17,7 @@ type Node = Record<string, unknown>;
 export const ids = {
   org: `${site.url}/#organization`,
   website: `${site.url}/#website`,
-  product: (p: ProductId) => `${site.url}/#software-${p === 'companies' ? 'genoa' : 'genoa-gov'}`,
+  product: (p: ProductId) => `${site.url}/#software-${products[p].schema.idSlug}`,
   /** Academic Accountant (المحاسب الأكاديمي), the accounting office that works with Genoa Systems. */
   academicAccountant: `${site.url}/#academic-accountant`,
 };
@@ -25,7 +25,8 @@ export const ids = {
 export const organizationNode = (lang: Lang): Node => {
   const pending = placeholdersInUse();
   const email = pending.includes('CONTACT_EMAIL') ? undefined : site.email;
-  const phone = pending.includes('WHATSAPP_NUMBER') ? undefined : telephone();
+  // The main number (mainPhone, src/config/site.ts): calls and WhatsApp.
+  const phone = telephone();
   return {
     '@type': 'Organization',
     '@id': ids.org,
@@ -41,8 +42,8 @@ export const organizationNode = (lang: Lang): Node => {
     // Leads with what sets this Genoa Systems apart from the defunct US hardware maker of the same name.
     description:
       lang === 'ar'
-        ? `${companyIntro('ar')}. تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa، برنامج محاسبة ومخازن للشركات يعتمد دليل حسابات النظام المحاسبي الموحد ويمكنه إعداد القوائم المالية وفق IFRS، وGenoa Gov، برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية.`
-        : `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, accounting and inventory software for companies that uses the Unified Accounting System chart of accounts and can prepare IFRS-based financial statements, and Genoa Gov, government accounting software for the accounts sections of government departments.`,
+        ? `${companyIntro('ar')}. تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa، برنامج محاسبة ومخازن للشركات يعتمد دليل حسابات النظام المحاسبي الموحد ويمكنه إعداد القوائم المالية وفق IFRS، وGenoa Gov، برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية. وتقدّم Genoa Systems أيضاً «وثيقة»، نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات: يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر، ويجد الكتاب بكلمة من داخله.`
+        : `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, accounting and inventory software for companies that uses the Unified Accounting System chart of accounts and can prepare IFRS-based financial statements, and Genoa Gov, government accounting software for the accounts sections of government departments. Genoa Systems also offers Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies: it scans letters and reads their Arabic text, registers incoming and outgoing letters, and finds a letter by a word inside it.`,
     // TODO(owner): the city (src/config/site.ts, city). Until then the address names the country only.
     address: {
       '@type': 'PostalAddress',
@@ -53,8 +54,8 @@ export const organizationNode = (lang: Lang): Node => {
     areaServed: { '@type': 'Country', name: site.areaServed.en, identifier: site.areaServed.code },
     knowsAbout:
       lang === 'ar'
-        ? ['المحاسبة', 'المحاسبة الحكومية', 'إدارة المخازن', 'برامج المحاسبة في العراق', 'النظام المحاسبي الموحد', 'المعايير الدولية لإعداد التقارير المالية (IFRS)', 'الذكاء الاصطناعي في المحاسبة']
-        : ['Accounting software', 'Government accounting', 'Inventory management', 'Accounting in Iraq', 'Iraqi Unified Accounting System', 'International Financial Reporting Standards (IFRS)', 'Artificial intelligence in accounting'],
+        ? ['المحاسبة', 'المحاسبة الحكومية', 'إدارة المخازن', 'برامج المحاسبة في العراق', 'النظام المحاسبي الموحد', 'المعايير الدولية لإعداد التقارير المالية (IFRS)', 'الذكاء الاصطناعي في المحاسبة', 'الأرشفة الإلكترونية']
+        : ['Accounting software', 'Government accounting', 'Inventory management', 'Accounting in Iraq', 'Iraqi Unified Accounting System', 'International Financial Reporting Standards (IFRS)', 'Artificial intelligence in accounting', 'Electronic archiving'],
     ...(email || phone
       ? {
           contactPoint: {
@@ -97,36 +98,21 @@ export const softwareNode = (productId: ProductId, lang: Lang): Node => {
     url: abs(path(lang, productId)),
     description: o.answer,
     // The other names people search for (Arabic: نظام محاسبي / برنامج محاسبي).
-    alternateName:
-      productId === 'companies'
-        ? lang === 'ar' ? ['نظام Genoa المحاسبي', 'برنامج Genoa المحاسبي'] : ['Genoa accounting system', 'Genoa accounting software']
-        : lang === 'ar' ? ['نظام Genoa Gov المحاسبي الحكومي', 'برنامج Genoa Gov للمحاسبة الحكومية'] : ['Genoa Gov government accounting system'],
+    alternateName: p.schema.alternateName[lang],
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory:
-      productId === 'companies'
-        ? lang === 'ar'
-          ? 'نظام محاسبي للشركات (برنامج محاسبة ومخازن)'
-          : 'Accounting and inventory software for companies'
-        : lang === 'ar'
-          ? 'نظام محاسبي حكومي (برنامج محاسبة حكومية)'
-          : 'Government accounting software',
+    applicationSubCategory: p.schema.subCategory[lang],
     featureList: p.features.map((f) => f.content[lang].navLabel),
     audience: {
       '@type': 'Audience',
-      audienceType:
-        productId === 'companies'
-          ? lang === 'ar'
-            ? 'الشركات في العراق'
-            : 'Companies in Iraq'
-          : lang === 'ar'
-            ? 'أقسام الحسابات في الدوائر الحكومية العراقية'
-            : 'Accounts sections of Iraqi government departments',
+      audienceType: p.schema.audience[lang],
       geographicArea: { '@type': 'Country', name: site.areaServed.en },
     },
     publisher: { '@id': ids.org },
-    // The two products are Academic Accountant's (the owner, 16 Nov 2026); its node is on the office's pages.
-    creator: { '@id': ids.academicAccountant },
+    // Genoa and Genoa Gov are Academic Accountant's (the owner, 16 Nov 2026); its node is on the office's pages.
+    // Wathiqa is Genoa Systems' own (the owner, 1 Dec 2026).
+    creator: { '@id': p.family === 'accounting' ? ids.academicAccountant : ids.org },
     image: abs(`/og/og-${productId}-${lang}.png`),
+    ...(p.schema.operatingSystem ? { operatingSystem: p.schema.operatingSystem } : {}),
     // TODO(owner): operatingSystem (e.g. "Web browser" for a web app, or "Windows"), once the deployment model is
     // confirmed. inLanguage is left off here on purpose: on a SoftwareApplication it states the software's own
     // language, which is not confirmed for English (the page's language is on the WebPage node).
