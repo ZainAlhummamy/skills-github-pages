@@ -36,6 +36,8 @@ const answer = splitLead(c.answer);
 // only and the labelled placeholder stays in the article (and in the build's owner TODO), so nothing passes for real.
 const shotId = `${productId}-${f.slug}`;
 const realShot = hasRealScreenshot(shotId);
+// Behind it: the product's dashboard, or, while that is still a placeholder (Wathiqa), another real screen of the product.
+const heroBack = [`${productId}-overview`, p.heroShots.front, p.heroShots.back].find((k) => k !== shotId && hasRealScreenshot(k));
 const crumbs = [
   { name: t('home', lang), href: path(lang) },
   { name: p.overview[lang].productName, href: path(lang, productId) },
@@ -85,7 +87,7 @@ const toc = [
           {f.optional && <p class="note" style="margin-top:1rem;max-width:72ch">{t('optionalNote', lang)}</p>}
           {f.network && <p class="note" style="margin-top:1rem;max-width:72ch">{t('networkNote', lang)}</p>}
         </div>
-        {realShot && <HeroShots lang={lang} front={shotId} back={`${productId}-overview`} />}
+        {realShot && <HeroShots lang={lang} front={shotId} back={heroBack} />}
       </div>
     </div>
   </section>

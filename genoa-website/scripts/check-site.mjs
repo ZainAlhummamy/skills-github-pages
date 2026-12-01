@@ -277,6 +277,20 @@ if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOI
     if (!header.includes(`href="/${lang}/wathiqa/"`)) err(p, 'wathiqa-nav: the header has no Wathiqa link');
   }
   if (!/\n## Wathiqa/.test(readDist('llms.txt'))) err('/llms.txt', 'wathiqa-llms: no Wathiqa section');
+  // Real screenshots of Wathiqa (from the owner's promo video, demo data): three distinct screens, described in both languages.
+  const shots = JSON.parse(readFileSync(join(root, 'src/content/screenshots.json'), 'utf8'));
+  const sizes = new Set();
+  for (const key of ['wathiqa-incoming-outgoing', 'wathiqa-arabic-ocr', 'wathiqa-search']) {
+    const shot = shots[key];
+    if (!shot) {
+      err('src/content/screenshots.json', `wathiqa-shots: no real screenshot ${key}`);
+      continue;
+    }
+    if (!shot.alt?.ar || !shot.alt?.en) err('src/content/screenshots.json', `wathiqa-shots: ${key} has no Arabic and English description`);
+    const file = join(dist, shot.src);
+    if (existsSync(file)) sizes.add(statSync(file).size);
+  }
+  if (sizes.size && sizes.size < 3) err('src/content/screenshots.json', 'wathiqa-shots: two Wathiqa screenshots are the same image');
   if (!readDist('llms-full.txt').includes(`(${NETWORK_BADGE.ar})`) || !readDist('llms-full.txt').includes(`(${NETWORK_BADGE.en})`)) {
     err('/llms-full.txt', 'wathiqa-network-label: the referrals feature is not marked Network edition');
   }

@@ -193,5 +193,44 @@
       720,
       1080
     ]
+  },
+  "wathiqa-arabic-ocr": {
+    "src": "/screenshots/wathiqa-arabic-ocr.webp",
+    "width": 1540,
+    "height": 744,
+    "alt": {
+      "ar": "تحديد سطر في صورة الكتاب في «وثيقة» ونقله إلى حقل الموضوع أو الجهة أو التاريخ أو العدد بنقرة، ببيانات تجريبية.",
+      "en": "Selecting a line in the letter image in Wathiqa and sending it to the subject, sender, date or number field with one click, with demo data."
+    },
+    "widths": [
+      720,
+      1080
+    ]
+  },
+  "wathiqa-incoming-outgoing": {
+    "src": "/screenshots/wathiqa-incoming-outgoing.webp",
+    "width": 1540,
+    "height": 744,
+    "alt": {
+      "ar": "شاشة «تسجيل كتاب جديد» في «وثيقة»: صورة الكتاب الوارد بجانب حقوله، ورقم الوارد وتاريخه من السجل الورقي، ببيانات تجريبية.",
+      "en": "The “Register a new letter” screen in Wathiqa: the incoming letter's page beside its fields, with the incoming number and date from the paper register, with demo data."
+    },
+    "widths": [
+      720,
+      1080
+    ]
+  },
+  "wathiqa-search": {
+    "src": "/screenshots/wathiqa-search.webp",
+    "width": 1540,
+    "height": 744,
+    "alt": {
+      "ar": "نتائج البحث عن كلمة «صيانة» في «وثيقة»، مع تعليم الكلمة المطابقة في نص الكتاب وبياناته في المعاينة، ببيانات تجريبية.",
+      "en": "Search results for the word «صيانة» (maintenance) in Wathiqa, with the matching word highlighted in the letter's text and its details in the preview, with demo data."
+    },
+    "widths": [
+      720,
+      1080
+    ]
   }
 }

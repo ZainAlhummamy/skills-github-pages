@@ -33,6 +33,15 @@ The office is in the header (16 Nov 2026: the two products show their name over 
 still fits from 1024 px), on the home page (hero by-line and its own section), in the product heroes (by-line), and
 in the footer, `/about/` and `/contact/`.
 
+### Wathiqa (وثيقة) — added 1 Dec 2026
+
+| # | What | Where it goes | What happens until then |
+|---|---|---|---|
+| W1 | **Screenshots with demo data**, at full screen: the home screen (no Windows Hello notice), internal mail with an open referral showing its path, the filled referral dialog, Administration → Users (not the fingerprint enrolment), the organisational structure, backups, the audit log | `npm run screenshots -- <folder>`, keys `wathiqa-overview` (home screen), `wathiqa-referrals`, `wathiqa-permissions`, `wathiqa-backup-audit` (plus any extra), then `npm run screenshot-sizes` | Registration, Arabic OCR and search use stills from the promo video; the overview, referrals, permissions and audit/backup slots show labelled placeholders. |
+| W2 | **Fingerprint and face (Windows Hello) login**: say when they are ready to be offered | Then remove the `no-biometrics` check in `scripts/check-site.mjs` and add them to `src/content/wathiqa.ts` | Never mentioned; every user logs in with a password. |
+| W3 | **The promo video without the fingerprint and face part** (or permission to cut it) | The Wathiqa overview, with `VideoObject` JSON-LD | No video on the site. |
+| W4 | Review the Wathiqa sentences in `CLAIMS-TO-VERIFY.md` ("Wathiqa") | `src/content/wathiqa.ts` | Used as written. |
+
 ## Outside the repository
 
 | # | What | Where |
