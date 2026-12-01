@@ -1,10 +1,10 @@
 {
   "/ar/": {
-    "hash": "d8f4c4b2ad9b312c",
+    "hash": "57e6b5d32cce896e",
     "modified": "2026-12-01"
   },
   "/ar/about/": {
-    "hash": "e57878b08d9b1f6f",
+    "hash": "b1f0af3029772e49",
     "modified": "2026-12-01"
   },
   "/ar/academic-accountant/": {
@@ -60,7 +60,7 @@
     "modified": "2026-11-16"
   },
   "/ar/contact/": {
-    "hash": "01ec1c9635cffce9",
+    "hash": "79a3e2138aadd38a",
     "modified": "2026-12-01"
   },
   "/ar/government/": {
@@ -108,35 +108,35 @@
     "modified": "2026-11-11"
   },
   "/ar/wathiqa/": {
-    "hash": "bad638cb7dd933e4",
+    "hash": "ee71204812baad53",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/arabic-ocr/": {
-    "hash": "14df7059d5830eb4",
+    "hash": "7ae11c6ea2cbc948",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/backup-audit/": {
-    "hash": "6ada29a7679696f6",
+    "hash": "8e177a33071b5e56",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/faq/": {
-    "hash": "7917ec773433bbf2",
+    "hash": "65e463c5fe7c2572",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/incoming-outgoing/": {
-    "hash": "71400976fc3b1e6f",
+    "hash": "23617b3740768620",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/permissions/": {
-    "hash": "93e52a8e1c06d2ec",
+    "hash": "e7e8d7013a8e7b87",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/referrals/": {
-    "hash": "aaf303704b6c93d3",
+    "hash": "54b92eb25d0a358a",
     "modified": "2026-12-01"
   },
   "/ar/wathiqa/search/": {
-    "hash": "a4b6ae5408c1c2b6",
+    "hash": "3dd1915b9dd51768",
     "modified": "2026-12-01"
   },
   "/en/": {
@@ -144,7 +144,7 @@
     "modified": "2026-12-01"
   },
   "/en/about/": {
-    "hash": "511d54727d428627",
+    "hash": "7f2d789acc8f0051",
     "modified": "2026-12-01"
   },
   "/en/academic-accountant/": {
@@ -200,7 +200,7 @@
     "modified": "2026-11-16"
   },
   "/en/contact/": {
-    "hash": "d7f755a0541ae1c5",
+    "hash": "739551068c609834",
     "modified": "2026-12-01"
   },
   "/en/government/": {
@@ -260,11 +260,11 @@
     "modified": "2026-12-01"
   },
   "/en/wathiqa/faq/": {
-    "hash": "d8d22c9e4b1879fc",
+    "hash": "d8640c579b346579",
     "modified": "2026-12-01"
   },
   "/en/wathiqa/incoming-outgoing/": {
-    "hash": "c6e90988f2902198",
+    "hash": "aa15eee943692392",
     "modified": "2026-12-01"
   },
   "/en/wathiqa/permissions/": {
