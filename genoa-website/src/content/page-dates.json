@@ -1,11 +1,11 @@
 {
   "/ar/": {
-    "hash": "1ce97b62b3d28dfb",
-    "modified": "2026-11-16"
+    "hash": "d8f4c4b2ad9b312c",
+    "modified": "2026-12-01"
   },
   "/ar/about/": {
-    "hash": "5ee284268219c555",
-    "modified": "2026-11-16"
+    "hash": "e57878b08d9b1f6f",
+    "modified": "2026-12-01"
   },
   "/ar/academic-accountant/": {
     "hash": "603060342d02cd31",
@@ -60,7 +60,7 @@
     "modified": "2026-11-16"
   },
   "/ar/contact/": {
-    "hash": "a9c65d91d4d8964d",
+    "hash": "01ec1c9635cffce9",
     "modified": "2026-12-01"
   },
   "/ar/government/": {
@@ -107,13 +107,45 @@
     "hash": "88367c944b31ced5",
     "modified": "2026-11-11"
   },
+  "/ar/wathiqa/": {
+    "hash": "bad638cb7dd933e4",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/arabic-ocr/": {
+    "hash": "14df7059d5830eb4",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/backup-audit/": {
+    "hash": "6ada29a7679696f6",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/faq/": {
+    "hash": "7917ec773433bbf2",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/incoming-outgoing/": {
+    "hash": "71400976fc3b1e6f",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/permissions/": {
+    "hash": "93e52a8e1c06d2ec",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/referrals/": {
+    "hash": "aaf303704b6c93d3",
+    "modified": "2026-12-01"
+  },
+  "/ar/wathiqa/search/": {
+    "hash": "a4b6ae5408c1c2b6",
+    "modified": "2026-12-01"
+  },
   "/en/": {
-    "hash": "58c491ac6729e301",
-    "modified": "2026-11-16"
+    "hash": "4af371756064638b",
+    "modified": "2026-12-01"
   },
   "/en/about/": {
-    "hash": "72d66f99f88ee653",
-    "modified": "2026-11-16"
+    "hash": "511d54727d428627",
+    "modified": "2026-12-01"
   },
   "/en/academic-accountant/": {
     "hash": "a7a99abda6424640",
@@ -168,7 +200,7 @@
     "modified": "2026-11-16"
   },
   "/en/contact/": {
-    "hash": "9e7b3afe3caf2ca7",
+    "hash": "d7f755a0541ae1c5",
     "modified": "2026-12-01"
   },
   "/en/government/": {
@@ -214,5 +246,37 @@
   "/en/security-backups/": {
     "hash": "ba9ec8c8d5ca5c2f",
     "modified": "2026-11-11"
+  },
+  "/en/wathiqa/": {
+    "hash": "3f3a3d473e6b7e8a",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/arabic-ocr/": {
+    "hash": "5545a4ceb16f43c7",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/backup-audit/": {
+    "hash": "5ebf2f5be13426f4",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/faq/": {
+    "hash": "d8d22c9e4b1879fc",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/incoming-outgoing/": {
+    "hash": "c6e90988f2902198",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/permissions/": {
+    "hash": "165dc68eff39bce9",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/referrals/": {
+    "hash": "20419010b9840715",
+    "modified": "2026-12-01"
+  },
+  "/en/wathiqa/search/": {
+    "hash": "c962783aca581764",
+    "modified": "2026-12-01"
   }
 }
