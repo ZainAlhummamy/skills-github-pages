@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import type { Lang } from '../content/types';
+import type { Lang, ProductId } from '../content/types';
 import { LANGS } from '../content/types';
 
 /**
@@ -24,5 +24,5 @@ export const alternates = (p: string) => {
 
 export const swapLang = (p: string, to: Lang) => `/${to}/${unlocalized(p)}`;
 
-export const productPath = (lang: Lang, product: 'companies' | 'government', slug?: string) =>
+export const productPath = (lang: Lang, product: ProductId, slug?: string) =>
   path(lang, product, ...(slug ? [slug] : []));

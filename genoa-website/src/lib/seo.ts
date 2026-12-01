@@ -17,7 +17,7 @@ type Node = Record<string, unknown>;
 export const ids = {
   org: `${site.url}/#organization`,
   website: `${site.url}/#website`,
-  product: (p: ProductId) => `${site.url}/#software-${p === 'companies' ? 'genoa' : 'genoa-gov'}`,
+  product: (p: ProductId) => `${site.url}/#software-${products[p].schema.idSlug}`,
   /** Academic Accountant (المحاسب الأكاديمي), the accounting office that works with Genoa Systems. */
   academicAccountant: `${site.url}/#academic-accountant`,
 };
@@ -98,36 +98,21 @@ export const softwareNode = (productId: ProductId, lang: Lang): Node => {
     url: abs(path(lang, productId)),
     description: o.answer,
     // The other names people search for (Arabic: نظام محاسبي / برنامج محاسبي).
-    alternateName:
-      productId === 'companies'
-        ? lang === 'ar' ? ['نظام Genoa المحاسبي', 'برنامج Genoa المحاسبي'] : ['Genoa accounting system', 'Genoa accounting software']
-        : lang === 'ar' ? ['نظام Genoa Gov المحاسبي الحكومي', 'برنامج Genoa Gov للمحاسبة الحكومية'] : ['Genoa Gov government accounting system'],
+    alternateName: p.schema.alternateName[lang],
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory:
-      productId === 'companies'
-        ? lang === 'ar'
-          ? 'نظام محاسبي للشركات (برنامج محاسبة ومخازن)'
-          : 'Accounting and inventory software for companies'
-        : lang === 'ar'
-          ? 'نظام محاسبي حكومي (برنامج محاسبة حكومية)'
-          : 'Government accounting software',
+    applicationSubCategory: p.schema.subCategory[lang],
     featureList: p.features.map((f) => f.content[lang].navLabel),
     audience: {
       '@type': 'Audience',
-      audienceType:
-        productId === 'companies'
-          ? lang === 'ar'
-            ? 'الشركات في العراق'
-            : 'Companies in Iraq'
-          : lang === 'ar'
-            ? 'أقسام الحسابات في الدوائر الحكومية العراقية'
-            : 'Accounts sections of Iraqi government departments',
+      audienceType: p.schema.audience[lang],
       geographicArea: { '@type': 'Country', name: site.areaServed.en },
     },
     publisher: { '@id': ids.org },
-    // The two products are Academic Accountant's (the owner, 16 Nov 2026); its node is on the office's pages.
-    creator: { '@id': ids.academicAccountant },
+    // Genoa and Genoa Gov are Academic Accountant's (the owner, 16 Nov 2026); its node is on the office's pages.
+    // Wathiqa is Genoa Systems' own (the owner, 1 Dec 2026).
+    creator: { '@id': p.family === 'accounting' ? ids.academicAccountant : ids.org },
     image: abs(`/og/og-${productId}-${lang}.png`),
+    ...(p.schema.operatingSystem ? { operatingSystem: p.schema.operatingSystem } : {}),
     // TODO(owner): operatingSystem (e.g. "Web browser" for a web app, or "Windows"), once the deployment model is
     // confirmed. inLanguage is left off here on purpose: on a SoftwareApplication it states the software's own
     // language, which is not confirmed for English (the page's language is on the WebPage node).

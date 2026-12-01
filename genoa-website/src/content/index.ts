@@ -27,6 +27,8 @@ export const government = answered(governmentData);
 
 export const products: Record<ProductId, Product> = { companies, government };
 export const productList: Product[] = [companies, government];
+/** Genoa and Genoa Gov: the home page's product cards and comparison, and Academic Accountant's statements. */
+export const accountingProducts: Product[] = productList.filter((p) => p.family === 'accounting');
 
 /** FAQ questions that have no answer yet, per product and language (shown nowhere until answered). */
 export const pendingFaqs = (): { product: ProductId; lang: Lang; q: string }[] =>

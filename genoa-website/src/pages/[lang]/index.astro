@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import AaByline from '../../components/aa/AaByline.astro';
 import AaOnHome from '../../components/aa/AaOnHome.astro';
 import { LANGS, type Lang } from '../../content/types';
-import { products, productList } from '../../content';
+import { products, productList, accountingProducts } from '../../content';
 import { home } from '../../content/pages';
 import { t } from '../../i18n/ui';
 import { path } from '../../lib/routes';
@@ -52,9 +52,9 @@ const jsonld = pageGraph({
           <a class="btn btn-wa" href={whatsappLink(t('whatsappPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('whatsapp', lang)}</a>
         </div>
         <div class="answer-products">
-          {productList.map((p) => (
+          {accountingProducts.map((p) => (
             <div class="answer-product" data-product={p.id}>
-              <span class="product-chip">{p.id === 'companies' ? t('companies', lang) : t('government', lang)}</span>
+              <span class="product-chip">{p.label[lang]}</span>
               <p class="answer">{h.answerParts[p.id]}</p>
             </div>
           ))}
@@ -71,11 +71,11 @@ const jsonld = pageGraph({
 
   <div class="section home-products">
     <div class="container product-split">
-      {productList.map((p) => {
-        const card = h.products[p.id];
+      {accountingProducts.map((p, i) => {
+        const card = h.products[p.id as keyof typeof h.products];
         return (
-          <section class="product-card" data-product={p.id} aria-labelledby={`what-${p.id}`} data-reveal style={`--i:${p.id === 'companies' ? 0 : 1}`}>
-            <span class="tag">{p.id === 'companies' ? t('companies', lang) : t('government', lang)}</span>
+          <section class="product-card" data-product={p.id} aria-labelledby={`what-${p.id}`} data-reveal style={`--i:${i}`}>
+            <span class="tag">{p.label[lang]}</span>
             <h2 id={`what-${p.id}`}>{card.heading}</h2>
             <p>{card.body}</p>
             <ul class="module-links">
@@ -110,7 +110,7 @@ const jsonld = pageGraph({
           <p>{t('galleryMore', lang)}</p>
         </div>
         <div class="btn-row">
-          {productList.map((p) => (
+          {accountingProducts.map((p) => (
             <a class="btn btn-ghost" href={`${path(lang, p.id)}#gallery-heading`}>{p.id === 'companies' ? t('screensGenoa', lang) : t('screensGov', lang)}</a>
           ))}
         </div>

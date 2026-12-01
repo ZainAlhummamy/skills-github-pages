@@ -81,6 +81,8 @@ export interface Feature {
   optional?: boolean;
   /** True for the AI-powered features (shown with an AI badge and gathered in the home page's AI section). */
   ai?: boolean;
+  /** True for a feature of the product's Network edition only (shown with a "Network edition" badge and note). */
+  network?: boolean;
   /** Slug of a guide (src/content/guides.ts) that explains this feature's subject; linked from the feature page. */
   guide?: string;
   /** Slugs of related features in the same product (2-3), used for internal links. */
@@ -116,10 +118,35 @@ export interface FaqPage extends PageMeta {
 }
 
 export interface Product {
-  /** 'companies' | 'government' */
   id: ProductId;
-  /** Brand name, same in both languages: "Genoa" or "Genoa Gov". */
+  /** Brand name, same in both languages: "Genoa", "Genoa Gov" or "Wathiqa". */
   brand: string;
+  /**
+   * 'accounting': Genoa and Genoa Gov, Academic Accountant's products (its by-line, the home page's product cards and
+   * comparison table). 'archive': Wathiqa, Genoa Systems' own product.
+   */
+  family: 'accounting' | 'archive';
+  /** The product with whom it is for: the hero eyebrow, card tags and the footer heading, e.g. «Genoa للشركات». */
+  label: L;
+  /** Header link: the name over a short "for whom" line. */
+  nav: L<{ name: string; sub: string }>;
+  /** Screenshot keys shown in the overview page's hero: the front screen over the back one. */
+  heroShots: { front: string; back: string };
+  /** The box at the end of the overview page that points to another product. */
+  crossSell: { to: ProductId; heading: L };
+  /** Accent colour of the product's placeholder screenshots. */
+  accent: string;
+  /** Facts for the product's SoftwareApplication node (src/lib/seo.ts). */
+  schema: {
+    /** The node's @id is <site>/#software-<idSlug>. */
+    idSlug: string;
+    /** Other names people search for. */
+    alternateName: L<string[]>;
+    subCategory: L;
+    audience: L;
+    /** Only when confirmed (see OWNER-TODO.md for Genoa and Genoa Gov). */
+    operatingSystem?: string;
+  };
   overview: L<ProductOverview>;
   features: Feature[];
   faq: L<FaqPage>;

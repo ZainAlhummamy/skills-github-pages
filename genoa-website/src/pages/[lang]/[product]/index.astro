@@ -13,7 +13,7 @@ import CtaBand from '../../../components/CtaBand.astro';
 import Icon from '../../../components/Icon.astro';
 import AaByline from '../../../components/aa/AaByline.astro';
 import { LANGS, type Lang, type ProductId } from '../../../content/types';
-import { products } from '../../../content';
+import { products, productList } from '../../../content';
 import { t } from '../../../i18n/ui';
 import { abs, path } from '../../../lib/routes';
 import { ids, pageGraph } from '../../../lib/seo';
@@ -22,7 +22,7 @@ import { whatsappLink } from '../../../config/site';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
-    (['companies', 'government'] as ProductId[]).map((product) => ({ params: { lang, product } })),
+    productList.map((p) => ({ params: { lang, product: p.id } })),
   );
 }
 const lang = Astro.params.lang as Lang;
@@ -34,13 +34,12 @@ const teaser = faq.groups.flatMap((g) => g.faqs).slice(0, 4);
 // The answer: its first sentence as the hero lead, the rest in a card under the buttons (one paragraph everywhere else).
 const answer = splitLead(o.answer);
 // Hero screens: the product's dashboard in front, the screen most typical of it behind.
-const heroShots =
-  productId === 'companies'
-    ? { front: 'companies-overview', back: 'companies-customer-supplier-ledgers' }
-    : { front: 'government-overview', back: 'government-vouchers-approval' };
+const heroShots = p.heroShots;
+// Genoa and Genoa Gov are Academic Accountant's products: its by-line in the hero, a mention in the JSON-LD.
+const fromAa = p.family === 'accounting';
 const hasOptional = p.features.some((f) => f.optional);
 const showGallery = [`${productId}-overview`, ...p.features.map((f) => `${productId}-${f.slug}`)].filter(hasRealScreenshot).length >= 2;
-const otherId: ProductId = productId === 'companies' ? 'government' : 'companies';
+const otherId: ProductId = p.crossSell.to;
 const other = products[otherId];
 const crumbs = [
   { name: t('home', lang), href: path(lang) },
@@ -55,13 +54,10 @@ const jsonld = pageGraph({
   breadcrumbs: crumbs,
   about: [productId],
   // Built on Academic Accountant's accounting and technology expertise (the hero's by-line links to the office).
-  mentions: [ids.academicAccountant],
+  ...(fromAa ? { mentions: [ids.academicAccountant] } : {}),
   image: abs(og),
 });
-const crossSell = {
-  ar: productId === 'companies' ? 'تبحث عن برنامج لقسم حسابات في دائرة حكومية؟' : 'تبحث عن برنامج محاسبة ومخازن لشركة؟',
-  en: productId === 'companies' ? 'Looking for software for a government accounts section?' : 'Looking for accounting and inventory software for a company?',
-}[lang];
+const crossSell = p.crossSell.heading[lang];
 ---
 <BaseLayout lang={lang} title={o.title} description={o.description} ogImage={og} ogImageAlt={o.h1} jsonld={jsonld}>
   <section class="page-hero hero-split" data-product={productId}>
@@ -70,8 +66,8 @@ const crossSell = {
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow-row">
-            <span class="eyebrow">{productId === 'companies' ? t('companies', lang) : t('government', lang)}</span>
-            <AaByline lang={lang} />
+            <span class="eyebrow">{p.label[lang]}</span>
+            {fromAa && <AaByline lang={lang} />}
           </div>
           <h1>{o.h1}</h1>
           <p class="answer answer-lead">{answer.lead}</p>
