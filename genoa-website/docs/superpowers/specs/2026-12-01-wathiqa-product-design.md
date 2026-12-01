@@ -1,6 +1,6 @@
 # Wathiqa (وثيقة) on the Genoa Systems website — design
 
-Date: 1 Dec 2026. Status: draft for the owner's approval.
+Date: 1 Dec 2026. Status: draft for the owner's approval; reviewed by a builder check, whose questions the owner answered (O8 to O10).
 
 ## 1. Intent
 
@@ -19,7 +19,10 @@ correct answers about it, then ask for the free trial or a demo.
 | O4 | The company introduction stays word for word: «Genoa Systems شركة عراقية لبرمجيات المحاسبة» / "Genoa Systems is an Iraqi accounting-software company" (`companyIntro`). |
 | O5 | Wathiqa is **available now**: the pages say so and invite trial and demo requests. |
 | O6 | **Fingerprint login is left out** for now. Face login (Windows Hello) is left out too: the video calls it «بصمة وجهك», and it is not yet checked on Windows (designer's call, open to the owner). |
-| O7 | Screenshots may be taken from the owner's promo video (`wathiqa-promo-1080p.mp4`, 46 s, 1080p) or from running the app. |
+| O7 | Screenshots may be taken from the owner's promo video (`wathiqa-promo-1080p.mp4`, 46 s, 1080p). The video and its data are the owner's own demo. The owner will also send screenshots of the screens the video does not show (§6.4). |
+| O8 | In the version sold now, **every user logs in with a password**. (The repository as of 25 Nov 2026 allows passwords for system administrators only; the version sold is newer.) The site never mentions fingerprints, and no fingerprint reader is listed among the requirements. |
+| O9 | Internal mail, referrals and the organisational structure are **included in every Network licence**: not add-ons. |
+| O10 | **Both editions** (Standalone and Network) are ready to sell now. |
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -40,7 +43,8 @@ correct answers about it, then ask for the free trial or a demo.
 
 **Anti-goals** (would make this a failure even if the pages build)
 - Anything that implies customers, installations, a pilot, results or numbers of users.
-- Fingerprint or face (Windows Hello) login anywhere: copy, screenshots, FAQ, JSON-LD.
+- Fingerprint or face (Windows Hello) login anywhere: copy, screenshots, FAQ, JSON-LD, requirements.
+- Licence modules presented as add-ons or extras (O9).
 - Any wording that Wathiqa is Academic Accountant's product, or that changes the company introduction.
 - OCR accuracy figures, performance figures (for example "under one second"), prices, or third-party product names
   (Tesseract, NAPS2, SQL Server editions in marketing copy; see F8 for the one exception).
@@ -75,12 +79,14 @@ the owner (§2).
 | F6 | Search: suggestions while typing; search inside the text of every page, by letter number and by register number; Arabic-aware matching that ignores hamza forms on alef, ة/ه, ى/ي, diacritics and tatweel, and treats Arabic-Indic digits like 0–9; matches highlighted; open, print, export as PDF. | `ArabicNormalizer.cs`, training checklist, video |
 | F7 | Free trial: 30 days, Standalone, one PC, up to 500 pages. Issued by Genoa Systems to each requester (licence server `issueTrial`); not self-service. | video, license server |
 | F8 | Requirements: Windows 10 (1809 or later) or Windows 11, 64-bit; the Network server on Windows Server 2019, 2022 or 2025 with Desktop Experience, or a Windows 10/11 PC; a scanner with an automatic document feeder and a TWAIN or WIA driver. (System requirements are the one place a product name, Windows, may appear.) | install guide |
-| F9 | Network edition only: organisational structure (directorates, sections, units, as a tree; importable from Excel) and internal mail with referrals («الإحالة»): to a unit or a user, copies, required action, margin note, due date, priority; inbox, sent and overdue; the document's full referral path; notifications. | admin guide |
+| F9 | Network edition, included in every Network licence (O9): organisational structure (directorates, sections, units, as a tree; importable from Excel) and internal mail with referrals («الإحالة»): to a unit or a user, copies, required action, margin note, due date, priority; inbox, sent and overdue; the document's full referral path; notifications. | admin guide |
 | F10 | Roles: system administrator, archive manager, scanning operator, employee, viewer, each with set permissions; each unit sees only its own documents (or its sub-units, or all, as configured); confidential documents are visible only to whoever registered them and those on their referrals. Disabling a user ends their sessions and keeps their name in the record. | admin guide |
 | F11 | An audit log keeps every action and cannot be edited; editing a saved document's details is recorded with the fields changed; a document is locked while one person edits it. | admin guide, video |
+| F13 | Users log in with a password (O8). Stated only where a page or FAQ needs to say how staff sign in. | owner |
 | F12 | Automatic backup every night, last 14 kept, manual backup any time, a warning after 24 hours without a successful backup, restore by the system administrator with every file's integrity checked. | admin guide, video |
 
-**Left out on purpose:** fingerprint and Windows Hello login (O6), licence module names, OCR models and accuracy,
+**Left out on purpose:** fingerprint and Windows Hello login (O6), licence module names (the Network features are
+simply part of the Network edition, O9), OCR models and accuracy,
 performance measurements, SQL Server editions and limits, ports, obfuscation, the licence server, anything from
 `docs/phase-*` reports.
 
@@ -143,7 +149,9 @@ sections, screenshot, 2–3 FAQs). The referrals page and its card say "Network 
 
 ### 6.4 Screenshots
 
-From the promo video, cropped to the app window at full resolution and imported with `npm run screenshots`:
+The promo video is in this session's uploads (not in either repository, and never committed: 13 MB). Frames are
+extracted with `ffmpeg` into the scratchpad, cropped to the app window at full resolution and imported with
+`npm run screenshots`:
 
 | Key | Video moment |
 |---|---|
@@ -151,9 +159,14 @@ From the promo video, cropped to the app window at full resolution and imported 
 | `wathiqa-arabic-ocr` | "تحديد نص": line selected in the page image (~0:15) |
 | `wathiqa-search` | results with highlighted text (~0:22) |
 
-Frames showing the login screen, the Windows Hello toast or a cursor over text are not used. `referrals`,
-`permissions` and `backup-audit` keep labelled placeholders until the owner sends screenshots with demo data;
-`OWNER-TODO.md` lists them.
+Frames showing the login screen, the Windows Hello toast or a cursor over text are not used.
+
+The owner was asked for screenshots, with demo data and at full screen, of: the home screen (no Windows Hello
+notice), internal mail with an open referral showing its path, the filled referral dialog, Administration → Users
+(not the fingerprint enrolment), the organisational structure, backups, and the audit log. Those become
+`wathiqa-overview` (home screen, replacing the video frame), `wathiqa-referrals`, `wathiqa-permissions` and
+`wathiqa-backup-audit`, and extra gallery shots where useful. Until they arrive, those slots show labelled
+placeholders and `OWNER-TODO.md` lists them; the build does not wait for them.
 
 ## 7. Done when
 
@@ -174,3 +187,13 @@ app's blue; how the per-product data is shaped in TypeScript; which home section
 
 Cut the promo video without the fingerprint and face part and add it to the overview with `VideoObject` data; a guide
 on electronic archiving; fingerprint and face login once the owner confirms them.
+
+## 10. Designer's calls (for the owner to check)
+
+- Face login (Windows Hello) is left out with fingerprint login (O6).
+- The home page keeps its accounting title, H1, hero and comparison table; Wathiqa gets its own home section.
+- No download button: the trial is requested on WhatsApp or through the contact form, and Genoa Systems sends the
+  program and a trial key (F7).
+- The promo video is not embedded yet, because it shows fingerprint and face login (§9).
+- The six feature pages and their slugs in §6.2; system requirements name Windows only.
+- `operatingSystem: Windows 10, Windows 11` on the SoftwareApplication node; no `offers`.
