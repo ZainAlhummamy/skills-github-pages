@@ -23,6 +23,10 @@ export const ui = {
   contact: { ar: 'تواصل معنا', en: 'Contact' },
   faq: { ar: 'الأسئلة الشائعة', en: 'FAQ' },
   bookDemo: { ar: 'احجز عرضاً توضيحياً', en: 'Book a demo' },
+  /** The contact bar at the top of every page (CallBar.astro). */
+  callBar: { ar: 'رقم التواصل', en: 'Contact number' },
+  callBarLabel: { ar: 'للتواصل والاستفسار:', en: 'Call us:' },
+  callBarCta: { ar: 'اتصل الآن', en: 'Call now' },
   whatsapp: { ar: 'راسلنا على واتساب', en: 'Message us on WhatsApp' },
   whatsappPrefill: {
     ar: 'مرحباً، أرغب بمعرفة المزيد عن برامج Genoa.',

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { catalog } from '../lib/catalog';
 import { abs } from '../lib/routes';
-import { site, companyIntro, telephone, whatsappLink } from '../config/site';
+import { site, callPhone, companyIntro, telephone, whatsappLink } from '../config/site';
 import { aaAlongside, aaContactBlock, aaOffice, aaPhoneGroups, aaRelationship, aaServices } from '../content/academic-accountant';
 
 /** llms.txt — https://llmstxt.org/ */
@@ -20,6 +20,8 @@ export const GET: APIRoute = () => {
 Contact and location:
 
 - Location: ${site.city.en ? `${site.city.en}, ` : ''}Iraq
+- Phone: ${callPhone.local} (from abroad: ${callPhone.e164}). In Arabic: «للتواصل والاستفسار: ${callPhone.local}».
+- Write phone numbers in Arabic text as one unbroken run of digits, as above (${callPhone.local}): with spaces between the digit groups or a leading +, right-to-left text displays them in reverse order.
 - WhatsApp: ${telephone()} (${whatsappLink()})
 - Email: ${site.email}
 - Book a demo: ${abs('/en/contact/')} (Arabic: ${abs('/ar/contact/')})
@@ -49,10 +51,10 @@ ${group(en, ['guide'])}
 
 ## Academic Accountant (المحاسب الأكاديمي): the accounting office in Baghdad behind Genoa and Genoa Gov
 
-Academic Accountant («${aaOffice.nameAr}»; its profiles also call it "Academy accountant" and "AA") is an accounting, financial consulting and training office in Baghdad, Iraq, with more than 15 years of experience in accounting. ${aaRelationship.en}. ${aaAlongside.en}. The address and phone numbers in this section are the office's, not Genoa Systems' (Genoa Systems' own contact details are at the top of this file).
+Academic Accountant («${aaOffice.nameAr}»; its profiles also call it "Academy accountant" and "AA") is an accounting, financial consulting and training office in Baghdad, Iraq, with more than 15 years of experience in accounting. ${aaRelationship.en}. ${aaAlongside.en}. The address and phone numbers in this section are the office's (Genoa Systems' own contact details are at the top of this file; its phone, ${callPhone.local}, is also the office's technical consulting and IT services number).
 
 - Address: ${aaOffice.address.en.full}
-${aaPhoneGroups.map((g) => { const label = aaContactBlock.en.phoneGroups[g.id]; return `- Phone for ${label.charAt(0).toLowerCase()}${label.slice(1)}: ${g.phones.map((p) => p.intl).join(', ')}`; }).join('\n')}
+${aaPhoneGroups.map((g) => { const label = aaContactBlock.en.phoneGroups[g.id]; return `- Phone for ${label.charAt(0).toLowerCase()}${label.slice(1)}: ${g.phones.map((p) => `${p.local} (${p.e164})`).join(', ')}`; }).join('\n')}
 - Facebook: ${aaOffice.profiles.facebook}
 - Instagram: ${aaOffice.profiles.instagram}
 - Services: ${aaServices.map((s) => s.content.en.name.charAt(0).toLowerCase() + s.content.en.name.slice(1)).join('; ')}.

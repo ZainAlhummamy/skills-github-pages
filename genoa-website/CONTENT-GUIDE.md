@@ -73,7 +73,10 @@ added to `CLAIMS-TO-VERIFY.md` for the team to confirm before launch.
   to drop «وتطوّرهما Genoa Systems»): Genoa Systems *offers* them («تقدّم»). The legal
   relationship between the office and Genoa Systems is not confirmed: never same owner, parent or subsidiary. Never
   put its address or phones where they could be read as Genoa Systems' own (Genoa Systems' city is not confirmed),
-  and never add its profiles to Genoa Systems' `sameAs`.
+  and never add its profiles to Genoa Systems' `sameAs`. One exception, the owner's (1 Dec 2026): 07714487455 is the
+  site's contact number, in the bar at the top of every page (`callPhone`, `src/config/site.ts`) and in llms.txt.
+- Phone numbers in Arabic text: one unbroken run of digits (07714487455), never spaced or with a leading +, which
+  right-to-left text displays in reverse order.
 - What its AI and IT services are is not detailed yet: say that they exist and what they are for, nothing more.
 - Never invent clients, testimonials, certifications, staff names, counts, prices, course names or results. No
   third-party product names (support is «للأنظمة المحاسبية المستخدمة لدى العميل»). Avoid «أفضل» from its Facebook

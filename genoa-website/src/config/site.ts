@@ -62,6 +62,14 @@ export const site = {
   areaServed: { ar: 'العراق', en: 'Iraq', code: 'IQ' },
 } as const;
 
+/**
+ * The contact number in the bar at the top of every page (CallBar.astro; owner, 1 Dec 2026). It is also Academic
+ * Accountant's technical consulting and IT services number (aaOffice.itPhones). `local` is how it is shown, in Arabic
+ * and English alike: one unbroken run of digits. Written with spaces ("+964 771 448 7455") or a leading "+", right-to-left
+ * text shows it in reverse order (Unicode bidi), which is how ChatGPT displayed it in Arabic answers.
+ */
+export const callPhone = { e164: '+9647714487455', local: '07714487455' } as const;
+
 /** The company's phone number for Organization.telephone: the WhatsApp number, in E.164 form (+964…). */
 export const telephone = () => `+${site.whatsapp}`;
 
