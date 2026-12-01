@@ -142,6 +142,29 @@ the owner's promo video and the owner. These sentences go a little beyond them. 
 - **The cross-sell box** on the Wathiqa overview names Genoa and Genoa Gov as Genoa Systems' other products.
 - **Price** (FAQ "How much does Wathiqa cost?"): prices are not published, as for Genoa.
 
+### Wathiqa: details from the repository's guides, beyond F1–F13
+
+These come from the WathiqaArchive guides (admin guide, training checklist) of 25 Nov 2026. The owner said the version
+sold is newer (O8), so **confirm each against that version**:
+
+- **Letters** (`incoming-outgoing`): the incoming number and date are optional and the outgoing ones required; a register
+  number is never accepted twice for one type of letter in a year; the last number of the year is shown as a hint; the
+  duplicate warning (same letter number and date, incoming or internal letters only) is shown in general terms to a user
+  who may not see the earlier letter; executables and files over the size limit are refused; files can be dragged onto
+  the screen; after saving, the screen is ready for the next letter of the same type; drafts survive a restart.
+- **Permissions** (`permissions`): the full role matrix (what each of the five roles may do); no role widens what a
+  user sees, not even the system administrator's.
+- **Referrals** (`referrals`): the four actions (for action, information, review, filing) and three priorities (normal,
+  urgent, confidential); internal mail's three tabs with an unread count; overdue at the end of the due day, with one
+  alert to the sender and recipients; the head of the receiving unit can complete a referral; «إكمال وإغلاق»; the Excel
+  import of the structure reports errors by row and column.
+- **Audit and backups** (`backup-audit`): the archive manager can run backups; a document is locked while it is edited
+  and released on save or cancel; a restore keeps a report.
+- **Plain inferences**: the Network edition lets several employees work at the same time; the reason given for the
+  tagline («لأنه مبني من أوله للكتب والمراسلات العربية»); selecting a line «يقلّل أخطاء النقل»; referrals are Network-only
+  «لأنها تربط موظفي الجهة ووحداتها».
+- **Screenshots** are stills from the promo video, cropped to leave out a misread line and the app's query time.
+
 ## Found while taking real screenshots (Genoa app, `UAS` repo)
 
 - ⚠️ **Landed cost.** The Genoa app has no landed-cost or freight feature in its code (no allocation of freight/customs to item cost). The closest is a purchase tax code that can be set to add to goods cost. The website still describes landed cost as a feature (from the original brief), and its screenshot slot stays a placeholder. Confirm whether landed cost exists (another branch/version?) — if not, remove or reword the landed-cost page, the home and overview mentions, and the FAQ answers.

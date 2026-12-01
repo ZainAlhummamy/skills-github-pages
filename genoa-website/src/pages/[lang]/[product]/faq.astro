@@ -4,6 +4,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import AnswerBox from '../../../components/AnswerBox.astro';
 import FaqList from '../../../components/FaqList.astro';
 import CtaBand from '../../../components/CtaBand.astro';
+import ProductCtas from '../../../components/ProductCtas.astro';
 import Icon from '../../../components/Icon.astro';
 import { LANGS, type Lang, type ProductId } from '../../../content/types';
 import { products, productList } from '../../../content';
@@ -44,6 +45,8 @@ const jsonld = pageGraph({
       <span class="eyebrow">{p.overview[lang].productName}</span>
       <h1>{faq.h1}</h1>
       <AnswerBox lang={lang} text={faq.answer} />
+      {/* Wathiqa's FAQ answers point to its trial: the trial and demo buttons, as on its other pages. */}
+      {p.family === 'archive' && <ProductCtas lang={lang} product={p} />}
     </div>
   </section>
 
@@ -69,11 +72,12 @@ const jsonld = pageGraph({
         <div class="btn-row" style="flex-direction:column">
           <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
           <a class="btn btn-ghost" href={path(lang, productId)}>{t('productOverview', lang)} {p.overview[lang].productName}</a>
-          <a class="btn btn-ghost" href={path(lang, 'security-backups')}><Icon name="shield" />{t('security', lang)}</a>
+          {/* The security page describes Genoa and Genoa Gov; Wathiqa has its own audit and backup page. */}
+          {p.family === 'accounting' && <a class="btn btn-ghost" href={path(lang, 'security-backups')}><Icon name="shield" />{t('security', lang)}</a>}
         </div>
       </aside>
     </div>
   </div>
 
-  <CtaBand lang={lang} />
+  <CtaBand lang={lang} product={p} />
 </BaseLayout>

@@ -48,6 +48,11 @@ export const ui = {
   },
   /** Wathiqa's free trial (30 days, one PC, up to 500 pages), requested on WhatsApp. */
   wathiqaTrial: { ar: 'اطلب نسخة تجريبية مجانية لمدة 30 يوماً', en: 'Request a free 30-day trial' },
+  /** WhatsApp message from the bottom band of Wathiqa's pages (CtaBand). */
+  wathiqaPrefill: {
+    ar: 'مرحباً، أرغب بمعرفة المزيد عن نظام «وثيقة» للأرشفة الإلكترونية.',
+    en: 'Hello, I would like to know more about the Wathiqa electronic archive.',
+  },
   wathiqaTrialPrefill: {
     ar: 'مرحباً، أرغب بتجربة نظام «وثيقة» للأرشفة الإلكترونية مجاناً لمدة 30 يوماً.',
     en: 'Hello, I would like the free 30-day trial of the Wathiqa electronic archive.',
@@ -98,8 +103,8 @@ export const ui = {
   footerTagline: {
     // Follows the company introduction (companyIntro, src/config/site.ts) in the footer. The two products are
     // Academic Accountant's (the owner, 16 Nov 2026): Genoa Systems offers them, it is not said to develop them.
-    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي، و«وثيقة» للأرشفة الإلكترونية.',
-    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant, and Wathiqa, an electronic archive.',
+    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي. وتقدّم أيضاً «وثيقة» للأرشفة الإلكترونية.',
+    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant. It also offers Wathiqa, its own electronic archive.',
   },
   footerProducts: { ar: 'المنتجات', en: 'Products' },
   footerCompany: { ar: 'الشركة', en: 'Company' },

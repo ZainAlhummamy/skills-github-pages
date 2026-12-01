@@ -210,7 +210,7 @@
   "wathiqa-incoming-outgoing": {
     "src": "/screenshots/wathiqa-incoming-outgoing.webp",
     "width": 1540,
-    "height": 744,
+    "height": 584,
     "alt": {
       "ar": "شاشة «تسجيل كتاب جديد» في «وثيقة»: صورة الكتاب الوارد بجانب حقوله، ورقم الوارد وتاريخه من السجل الورقي، ببيانات تجريبية.",
       "en": "The “Register a new letter” screen in Wathiqa: the incoming letter's page beside its fields, with the incoming number and date from the paper register, with demo data."
@@ -223,7 +223,7 @@
   "wathiqa-search": {
     "src": "/screenshots/wathiqa-search.webp",
     "width": 1540,
-    "height": 744,
+    "height": 584,
     "alt": {
       "ar": "نتائج البحث عن كلمة «صيانة» في «وثيقة»، مع تعليم الكلمة المطابقة في نص الكتاب وبياناته في المعاينة، ببيانات تجريبية.",
       "en": "Search results for the word «صيانة» (maintenance) in Wathiqa, with the matching word highlighted in the letter's text and its details in the preview, with demo data."

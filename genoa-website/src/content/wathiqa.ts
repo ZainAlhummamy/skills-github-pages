@@ -17,7 +17,7 @@ const overview: L<ProductOverview> = {
     description:
       '«وثيقة» نظام أرشفة إلكترونية عربي من Genoa Systems للدوائر الحكومية والشركات في العراق: مسح الكتب وقراءة نصها العربي، والصادر والوارد، والبحث، والإحالات.',
     h1: '«وثيقة»: نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات',
-    productName: 'وثيقة',
+    productName: '«وثيقة»',
     answer:
       '«وثيقة» نظام أرشفة إلكترونية عربي من Genoa Systems، يحوّل الكتب الورقية في الدوائر الحكومية والشركات العراقية إلى أرشيف يمكن البحث فيه. يمسح الكتاب ضوئياً ويقرأ نصه العربي ويحفظه ملف PDF يمكن البحث داخله، ويسجّل الكتب الواردة والصادرة والداخلية مع مرفقاتها، ويجد أي كتاب بكلمة من داخله. ويعمل على حواسيب الجهة نفسها دون إنترنت بعد تفعيل الترخيص، بنسختين: نسخة الحاسوب الواحد، ونسخة الشبكة التي يخدم فيها خادم واحد كل أجهزة الجهة.',
     whatIs: {
@@ -172,7 +172,7 @@ const features: Feature[] = [
       ar: {
         title: 'نظام الصادر والوارد: تسجيل الكتب الرسمية | وثيقة',
         description:
-          'في «وثيقة» يُسجَّل كل كتاب وارد أو صادر أو داخلي دفعة واحدة: صفحاته ومرفقاته وبياناته ورقم قيده من السجل الورقي، مع تحذير عند تكرار الرقم والتاريخ.',
+          'في «وثيقة» يُسجَّل كل كتاب وارد أو صادر أو داخلي دفعة واحدة: صفحاته ومرفقاته وبياناته ورقم قيده من السجل الورقي، مع تحذير عند تكرار رقم الكتاب وتاريخه.',
         h1: 'تسجيل الكتب الواردة والصادرة والداخلية في «وثيقة»',
         navLabel: 'الصادر والوارد',
         cardSummary: 'تسجيل كل كتاب وارد أو صادر أو داخلي مع صفحاته ومرفقاته وبياناته في شاشة واحدة.',
@@ -182,7 +182,8 @@ const features: Feature[] = [
           { label: 'أنواع الكتب', value: 'وارد، صادر، داخلي' },
           { label: 'مصدر الكتاب', value: 'الماسح الضوئي، أو ملف PDF أو صورة' },
           { label: 'المرفقات', value: 'ملفات Word وExcel وPDF والصور وغيرها' },
-          { label: 'رقم القيد', value: 'من السجل الورقي، مع تحذير عند التكرار' },
+          { label: 'رقم القيد', value: 'من السجل الورقي، ولا يتكرر في السنة نفسها' },
+          { label: 'تحذير التكرار', value: 'كتاب وارد أو داخلي برقم الكتاب وتاريخه نفسيهما' },
         ],
         sections: [
           {
@@ -202,13 +203,13 @@ const features: Feature[] = [
             heading: 'رقم الوارد والصادر من السجل الورقي',
             body: [
               'لا يولّد «وثيقة» رقم القيد من عنده، بل يكتبه الموظف كما هو في السجل الورقي للجهة، فيبقى رقم الكتاب في الأرشيف الإلكتروني هو رقمه على الورق.',
-              'ولا يتكرر الرقم لنوع الكتاب في السنة نفسها، ويُظهر البرنامج آخر رقم مسجَّل للسنة تلميحاً يساعد الموظف. رقم الصادر وتاريخه مطلوبان دائماً، أما رقم الوارد وتاريخه فاختياريان: يُحفظ الكتاب الوارد بدونهما أو بالتاريخ وحده.',
+              'ولا يقبل البرنامج رقم القيد نفسه مرتين لنوع الكتاب في السنة نفسها، ويُظهر آخر رقم مسجَّل للسنة تلميحاً يساعد الموظف. رقم الصادر وتاريخه مطلوبان دائماً، أما رقم الوارد وتاريخه فاختياريان: يُحفظ الكتاب الوارد بدونهما أو بالتاريخ وحده.',
             ],
           },
           {
             heading: 'تحذير عند تسجيل الكتاب نفسه مرتين',
             body: [
-              'إذا سُجِّل كتاب وارد أو داخلي بالرقم والتاريخ نفسيهما لكتاب سابق، يُظهر «وثيقة» تحذيراً باسم الكتاب المسجَّل من قبل، ويبقى الحفظ ممكناً إن كان التسجيل مقصوداً.',
+              'إذا سُجِّل كتاب وارد أو داخلي برقم الكتاب وتاريخه نفسيهما لكتاب سابق، يُظهر «وثيقة» تحذيراً باسم الكتاب المسجَّل من قبل، ويبقى الحفظ ممكناً إن كان التسجيل مقصوداً.',
               'وإن لم يكن للموظف حق رؤية ذلك الكتاب، يظهر التحذير بنص عام دون تفاصيل الكتاب.',
             ],
           },
@@ -241,7 +242,7 @@ const features: Feature[] = [
       en: {
         title: 'Incoming and Outgoing Letters Register | Wathiqa',
         description:
-          'In Wathiqa each incoming, outgoing or internal letter is registered in one go: pages, attachments, details and paper-register number, with a duplicate warning.',
+          'In Wathiqa each incoming, outgoing or internal letter is registered in one go: pages, attachments, details and paper-register number, with repeated letters flagged.',
         h1: 'Registering incoming, outgoing and internal letters in Wathiqa',
         navLabel: 'Incoming and outgoing letters',
         cardSummary: 'Register every incoming, outgoing or internal letter with its pages, attachments and details on one screen.',
@@ -251,7 +252,8 @@ const features: Feature[] = [
           { label: 'Types of letter', value: 'Incoming, outgoing, internal' },
           { label: 'Letter source', value: 'The scanner, or a PDF or image file' },
           { label: 'Attachments', value: 'Word, Excel, PDF, images and other files' },
-          { label: 'Register number', value: 'From the paper register, with a duplicate warning' },
+          { label: 'Register number', value: 'From the paper register; never repeated in a year' },
+          { label: 'Duplicate warning', value: 'Incoming or internal letter with the same letter number and date' },
         ],
         sections: [
           {
@@ -271,13 +273,13 @@ const features: Feature[] = [
             heading: 'Incoming and outgoing numbers from the paper register',
             body: [
               'Wathiqa does not make up the register number: the employee types it as it is in the organisation\'s paper register, so a letter keeps the same number in the electronic archive as on paper.',
-              'A number is not repeated for the same type of letter in the same year, and Wathiqa shows the last number registered that year as a hint. The outgoing number and date are always required; the incoming number and date are optional, so an incoming letter can be saved without them or with the date alone.',
+              'Wathiqa does not accept the same register number twice for one type of letter in a year, and shows the last number registered that year as a hint. The outgoing number and date are always required; the incoming number and date are optional, so an incoming letter can be saved without them or with the date alone.',
             ],
           },
           {
             heading: 'A warning when the same letter is registered twice',
             body: [
-              'If an incoming or internal letter is registered with the same number and date as an earlier one, Wathiqa shows a warning naming the letter registered before. Saving is still possible when the second entry is intended.',
+              'If an incoming or internal letter is registered with the same letter number and date as an earlier one, Wathiqa shows a warning naming the letter registered before. Saving is still possible when the second entry is intended.',
               'If the employee may not see that letter, the warning appears in general terms, without its details.',
             ],
           },
@@ -1169,7 +1171,7 @@ export const wathiqa: Product = {
   id: 'wathiqa',
   brand: 'Wathiqa',
   family: 'archive',
-  label: { ar: 'وثيقة للأرشفة الإلكترونية', en: 'Wathiqa electronic archive' },
+  label: { ar: '«وثيقة» للأرشفة الإلكترونية', en: 'Wathiqa electronic archive' },
   nav: { ar: { name: 'وثيقة', sub: 'للأرشفة' }, en: { name: 'Wathiqa', sub: 'for archiving' } },
   heroShots: { front: 'wathiqa-search', back: 'wathiqa-incoming-outgoing' },
   crossSell: {
