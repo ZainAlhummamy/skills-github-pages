@@ -41,7 +41,7 @@ const jsonld = pageGraph({
   <section class="page-hero" data-product={productId}>
     <div class="container">
       <Breadcrumbs lang={lang} items={crumbs} />
-      <span class="eyebrow">{p.brand}</span>
+      <span class="eyebrow">{p.overview[lang].productName}</span>
       <h1>{faq.h1}</h1>
       <AnswerBox lang={lang} text={faq.answer} />
     </div>
@@ -68,7 +68,7 @@ const jsonld = pageGraph({
         </nav>
         <div class="btn-row" style="flex-direction:column">
           <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
-          <a class="btn btn-ghost" href={path(lang, productId)}>{t('productOverview', lang)} {p.brand}</a>
+          <a class="btn btn-ghost" href={path(lang, productId)}>{t('productOverview', lang)} {p.overview[lang].productName}</a>
           <a class="btn btn-ghost" href={path(lang, 'security-backups')}><Icon name="shield" />{t('security', lang)}</a>
         </div>
       </aside>

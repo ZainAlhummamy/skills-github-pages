@@ -115,6 +115,33 @@ the two phone numbers. **Zain should confirm or correct:**
 - **JSON-LD `knowsAbout`** includes IFRS (the office's Facebook shared the IASB/IFRS page) and the Iraqi Unified
   Accounting System (from the brief).
 
+## Wathiqa (added 1 Dec 2026)
+
+`src/content/wathiqa.ts` states the facts F1–F13 of `docs/superpowers/specs/2026-12-01-wathiqa-product-design.md`,
+taken from the WathiqaArchive repository (README, admin guide, install guide, training checklist, `ArabicNormalizer.cs`),
+the owner's promo video and the owner. These sentences go a little beyond them. **Confirm or correct each:**
+
+- **"The documents stay inside the organisation"** (overview `sections[3]`, FAQ "Does Wathiqa need the internet?"):
+  inferred from the program running on the organisation's own computers and needing the internet only for the licence.
+- **Audience lists** (overview `whoFor` bullets, FAQ "for departments or companies?"): registries and secretariats,
+  companies' administration departments, archive managers, employees, managers. Inferred from O2 and the app's
+  vocabulary (incoming/outgoing, directorates, sections).
+- **"The Standalone edition suits an organisation whose archive is handled by one office"** (overview `sections[0]`).
+- **"We send you the program and a trial key"** (overview `sections[1]`, FAQ "How can I try Wathiqa?"): from the
+  licence server, where trials are issued by hand. Say if the trial is delivered another way.
+- **"PDF/A, a PDF format meant for long-term keeping"** (arabic-ocr `sections[1]`): a general fact about PDF/A.
+- **"The employee should still check what is moved, because the clarity of the paper affects the reading"**
+  (arabic-ocr `sections[2]`): advice, no figure.
+- **"Suggestions… the letter often shows up before the word is finished"** (search `sections[0]`).
+- **Search examples** (search `sections[1]`): «الإدارة» finds «الاداره», «مؤسسة» finds «مؤسسه», «مصطفى» finds «مصطفي»,
+  ١٢٣ like 123. Derived from the normalisation rules in `ArabicNormalizer.cs`; check them in the app.
+- **"When someone asks who registered or changed a letter, the answer is in the log"** (backup-audit `sections[0]`):
+  inferred from "every action".
+- **"Backups are best kept on another disk or a shared network folder"** and **"restoring replaces the current data and
+  keeps a report"** (backup-audit `sections[2]`, `sections[3]`, FAQ): from the admin guide.
+- **The cross-sell box** on the Wathiqa overview names Genoa and Genoa Gov as Genoa Systems' other products.
+- **Price** (FAQ "How much does Wathiqa cost?"): prices are not published, as for Genoa.
+
 ## Found while taking real screenshots (Genoa app, `UAS` repo)
 
 - ⚠️ **Landed cost.** The Genoa app has no landed-cost or freight feature in its code (no allocation of freight/customs to item cost). The closest is a purchase tax code that can be set to add to goods cost. The website still describes landed cost as a feature (from the original brief), and its screenshot slot stays a placeholder. Confirm whether landed cost exists (another branch/version?) — if not, remove or reword the landed-cost page, the home and overview mentions, and the FAQ answers.

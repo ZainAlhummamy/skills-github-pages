@@ -1,0 +1,24 @@
+---
+/**
+ * The two buttons under a product page's answer. Genoa and Genoa Gov: book a demo, then WhatsApp. Wathiqa: its free
+ * 30-day trial (requested on WhatsApp; Genoa Systems sends the program and a trial key), then book a demo.
+ */
+import type { Lang, Product } from '../content/types';
+import { t } from '../i18n/ui';
+import { path } from '../lib/routes';
+import { whatsappLink } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; product: Product; }
+const { lang, product } = Astro.props;
+---
+{product.family === 'archive' ? (
+  <div class="btn-row">
+    <a class="btn btn-wa" href={whatsappLink(t('wathiqaTrialPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('wathiqaTrial', lang)}</a>
+    <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
+  </div>
+) : (
+  <div class="btn-row">
+    <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
+    <a class="btn btn-wa" href={whatsappLink(t('whatsappPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('whatsapp', lang)}</a>
+  </div>
+)}

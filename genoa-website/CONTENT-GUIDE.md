@@ -85,6 +85,28 @@ added to `CLAIMS-TO-VERIFY.md` for the team to confirm before launch.
 - Its navy and gold appear on its own pages, and where Genoa's pages present it: the by-line in the home and product
   heroes and the home page section. The site's brand, favicon and share images stay Genoa's.
 
+**Wathiqa (وثيقة), Genoa Systems' Arabic electronic archive** (added 1 Dec 2026; copy in `src/content/wathiqa.ts`;
+design and sources in `docs/superpowers/specs/2026-12-01-wathiqa-product-design.md`, facts F1–F13)
+- Genoa Systems' product **only** (owner, 1 Dec 2026). Never «من نتاج المحاسب الأكاديمي», never the office's by-line,
+  logo or name on its pages, and its SoftwareApplication node's `creator` is Genoa Systems. The company introduction
+  (`companyIntro`) is not changed for it.
+- For Iraqi **government departments and companies**, both. Available now, in two editions: Standalone («نسخة الحاسوب
+  الواحد») and Network («نسخة الشبكة», one server for every device on the local network). Network edition above
+  about 600 ألف / 600,000 pages.
+- Internal mail, referrals and the organisational structure are part of the Network edition and **included in every
+  Network licence**: never "add-on", "module" or "optional".
+- Letter registration (incoming, outgoing, internal), scanning from an automatic-feeder scanner or PDF/image files,
+  Arabic text reading (OCR) to searchable PDF/A, selecting a line in the page image into a field, Arabic-aware search,
+  roles and confidential documents, an audit log that cannot be edited, nightly backups (last 14 kept).
+- Every user logs in with a **password**. **Never** mention fingerprint or face (Windows Hello) login, or list a
+  fingerprint reader: `scripts/check-site.mjs` fails the build on «بصمة», "fingerprint" or "Windows Hello" anywhere.
+- Free trial: 30 days, Standalone, one PC, up to 500 pages, requested on WhatsApp or the contact form (Genoa Systems
+  sends the program and a trial key). No download link.
+- Requirements may name Windows (10 version 1809 or later, 11, Server 2019/2022/2025) and TWAIN/WIA scanner drivers.
+  No other third-party product names (OCR engine, database, scanner SDK), no OCR accuracy or speed figures.
+- In Arabic text the product is «وثيقة» (in guillemets when it could be read as the common noun), never Latin
+  "Wathiqa": the build fails on "Wathiqa" in an Arabic page's `<main>`.
+
 ## 2. Never write
 
 - Client names, logos, case studies, testimonials, reviews or ratings.

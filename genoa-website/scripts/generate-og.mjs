@@ -25,6 +25,8 @@ const faces = `
 const logo = readFileSync(pub('brand/genoa-mark.svg'), 'utf8');
 // The app's own small-size favicon, used for the 32px PNG.
 const favicon = readFileSync(pub('favicon.svg'), 'utf8');
+// Wathiqa's own mark and name on its share images (Genoa Systems' product, not under the Genoa logo).
+const wathiqaMark = readFileSync(pub('brand/wathiqa-mark.svg'), 'utf8');
 // The Academic Accountant logo (optional; src/assets/academic-accountant/logo.*), on that office's images only.
 const aaLogoFile = ['jpg', 'jpeg', 'png', 'webp']
   .map((ext) => resolve(root, `src/assets/academic-accountant/logo.${ext}`))
@@ -70,6 +72,19 @@ const cards = [
     kicker: 'Genoa Gov for government',
     title: 'Vouchers and approvals, budgets, cheques, month and year closing',
     sub: 'Full audit trail for amendments · a separate database per office',
+  },
+  // Wathiqa (src/content/wathiqa.ts): its own mark, with Genoa Systems beside it.
+  {
+    file: 'og-wathiqa-ar', lang: 'ar', accent: '#7aa2ff', mark: 'wathiqa',
+    kicker: 'وثيقة · الأرشيف الإلكتروني العربي',
+    title: 'مسح الكتب وقراءة نصها العربي، والصادر والوارد، والبحث بكلمة من داخل الكتاب',
+    sub: 'للدوائر الحكومية والشركات · يعمل دون إنترنت · نسخة الحاسوب الواحد ونسخة الشبكة',
+  },
+  {
+    file: 'og-wathiqa-en', lang: 'en', accent: '#7aa2ff', mark: 'wathiqa',
+    kicker: 'Wathiqa · The Arabic electronic archive',
+    title: 'Scanning and Arabic text reading, incoming and outgoing letters, search inside every letter',
+    sub: 'For departments and companies · works offline · Standalone and Network editions',
   },
   // Academic Accountant (src/content/academic-accountant.ts): the office's own colours and name, not Genoa's.
   {
@@ -130,7 +145,7 @@ body{width:1200px;height:630px;font-family:P,sans-serif;background:#0c1626;color
 h1{margin-top:14px;font-size:${c.lang === 'ar' ? 58 : 56}px;line-height:1.25;font-weight:700;max-width:1000px}
 .sub{margin-top:auto;font-size:28px;color:#c9d2e3}
 </style></head><body><div class="bg"></div><div class="bar"></div><div class="wrap">
-<div class="brand">${logo}<span>Genoa Systems</span></div>
+<div class="brand">${c.mark === 'wathiqa' ? `${wathiqaMark}<span>${c.lang === 'ar' ? 'وثيقة' : 'Wathiqa'} · Genoa Systems</span>` : `${logo}<span>Genoa Systems</span>`}</div>
 <div class="kicker">${c.kicker}</div><h1>${c.title}</h1><div class="sub">${c.sub}</div></div></body></html>`;
 
 /** An ICO file holding PNG images (supported by every current browser): 6-byte header, 16-byte entries, then data. */

@@ -9,8 +9,8 @@ import KeyFacts from '../../../components/KeyFacts.astro';
 import Sections from '../../../components/Sections.astro';
 import FeatureCards from '../../../components/FeatureCards.astro';
 import FaqList from '../../../components/FaqList.astro';
+import ProductCtas from '../../../components/ProductCtas.astro';
 import CtaBand from '../../../components/CtaBand.astro';
-import Icon from '../../../components/Icon.astro';
 import AaByline from '../../../components/aa/AaByline.astro';
 import { LANGS, type Lang, type ProductId } from '../../../content/types';
 import { products, productList } from '../../../content';
@@ -18,7 +18,6 @@ import { t } from '../../../i18n/ui';
 import { abs, path } from '../../../lib/routes';
 import { ids, pageGraph } from '../../../lib/seo';
 import { splitLead } from '../../../lib/text';
-import { whatsappLink } from '../../../config/site';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
@@ -38,6 +37,7 @@ const heroShots = p.heroShots;
 // Genoa and Genoa Gov are Academic Accountant's products: its by-line in the hero, a mention in the JSON-LD.
 const fromAa = p.family === 'accounting';
 const hasOptional = p.features.some((f) => f.optional);
+const hasNetwork = p.features.some((f) => f.network);
 const showGallery = [`${productId}-overview`, ...p.features.map((f) => `${productId}-${f.slug}`)].filter(hasRealScreenshot).length >= 2;
 const otherId: ProductId = p.crossSell.to;
 const other = products[otherId];
@@ -71,10 +71,7 @@ const crossSell = p.crossSell.heading[lang];
           </div>
           <h1>{o.h1}</h1>
           <p class="answer answer-lead">{answer.lead}</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href={path(lang, 'contact')}>{t('bookDemo', lang)}</a>
-            <a class="btn btn-wa" href={whatsappLink(t('whatsappPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('whatsapp', lang)}</a>
-          </div>
+          <ProductCtas lang={lang} product={p} />
           {answer.rest && (
             <div class="answer-rest">
               <p class="answer">{answer.rest}</p>
@@ -110,6 +107,7 @@ const crossSell = p.crossSell.heading[lang];
       </div>
       <FeatureCards lang={lang} product={p} />
       {hasOptional && <p class="note" style="margin-top:1.25rem">{t('optionalNote', lang)}</p>}
+      {hasNetwork && <p class="note" style="margin-top:1.25rem">{t('networkNote', lang)}</p>}
     </div>
   </section>
 
@@ -125,7 +123,7 @@ const crossSell = p.crossSell.heading[lang];
     <div class="container prose">
       <h2 id="faq-teaser" class="ruled" data-reveal>{o.faqTeaserHeading}</h2>
       <FaqList faqs={teaser} idPrefix="teaser" />
-      <p style="margin-top:1.25rem"><a class="btn btn-ghost" href={path(lang, productId, 'faq')}>{t('allQuestions', lang)}: {p.brand}</a></p>
+      <p style="margin-top:1.25rem"><a class="btn btn-ghost" href={path(lang, productId, 'faq')}>{t('allQuestions', lang)}: {p.overview[lang].productName}</a></p>
     </div>
   </section>
 
@@ -133,8 +131,8 @@ const crossSell = p.crossSell.heading[lang];
     <div class="container">
       <div class="product-card" data-product={otherId} data-reveal>
         <h2 id="other-product">{crossSell}</h2>
-        <p>{other.overview[lang].answer}</p>
-        <a class="btn btn-primary" href={path(lang, otherId)}>{t('learnMore', lang)}: {other.brand}</a>
+        <p>{p.crossSell.body?.[lang] ?? other.overview[lang].answer}</p>
+        <a class="btn btn-primary" href={path(lang, otherId)}>{t('learnMore', lang)}: {other.overview[lang].productName}</a>
       </div>
     </div>
   </section>

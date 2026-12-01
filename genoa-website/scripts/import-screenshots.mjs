@@ -19,7 +19,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = resolve(process.argv[2] || join(root, 'screenshots-src'));
 const outDir = join(root, 'public/screenshots');
 const registryPath = join(root, 'src/content/screenshots.json');
-const SLOT = /^(home|companies|government)-[a-z0-9-]+$/;
+const SLOT = /^(home|companies|government|wathiqa)-[a-z0-9-]+$/;
 
 if (!existsSync(src)) {
   console.error(`No such folder: ${src}`);

@@ -132,8 +132,11 @@ export interface Product {
   nav: L<{ name: string; sub: string }>;
   /** Screenshot keys shown in the overview page's hero: the front screen over the back one. */
   heroShots: { front: string; back: string };
-  /** The box at the end of the overview page that points to another product. */
-  crossSell: { to: ProductId; heading: L };
+  /**
+   * The box at the end of the overview page that points to another product. Its text is the other product's answer,
+   * unless `body` is given (Wathiqa: Genoa's answer names Academic Accountant, which Wathiqa's pages never do).
+   */
+  crossSell: { to: ProductId; heading: L; body?: L };
   /** Accent colour of the product's placeholder screenshots. */
   accent: string;
   /** Facts for the product's SoftwareApplication node (src/lib/seo.ts). */
@@ -152,7 +155,7 @@ export interface Product {
   faq: L<FaqPage>;
 }
 
-export type ProductId = 'companies' | 'government';
+export type ProductId = 'companies' | 'government' | 'wathiqa';
 
 export type IconKey =
   | 'ledger'
@@ -173,4 +176,8 @@ export type IconKey =
   | 'standard'
   | 'spark'
   | 'scan'
-  | 'support';
+  | 'support'
+  | 'mail'
+  | 'search'
+  | 'send'
+  | 'lock';

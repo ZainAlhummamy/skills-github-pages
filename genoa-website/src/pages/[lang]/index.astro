@@ -55,7 +55,7 @@ const jsonld = pageGraph({
           {accountingProducts.map((p) => (
             <div class="answer-product" data-product={p.id}>
               <span class="product-chip">{p.label[lang]}</span>
-              <p class="answer">{h.answerParts[p.id]}</p>
+              <p class="answer">{h.answerParts[p.id as 'companies' | 'government']}</p>
             </div>
           ))}
         </div>

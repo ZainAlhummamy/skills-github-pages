@@ -60,7 +60,7 @@ const aa = aaOnAbout[lang];
         <section class="product-card" data-product={p.id} aria-labelledby={`about-${p.id}`} data-reveal>
           <h2 id={`about-${p.id}`}>{p.overview[lang].whatIs.heading}</h2>
           <p>{p.overview[lang].answer}</p>
-          <a class="btn btn-primary" href={path(lang, p.id)}>{t('learnMore', lang)}: {p.brand}</a>
+          <a class="btn btn-primary" href={path(lang, p.id)}>{t('learnMore', lang)}: {p.overview[lang].productName}</a>
         </section>
       ))}
     </div>

@@ -132,7 +132,7 @@ for (const file of htmlFiles) {
   const depth = p.split('/').filter(Boolean).length;
   for (const t of ['Organization', 'WebSite']) if (!types.has(t)) err(p, `JSON-LD missing ${t}`);
   if (depth > 1 && !types.has('BreadcrumbList')) err(p, 'JSON-LD missing BreadcrumbList');
-  if (/\/(companies|government)\//.test(p) && !types.has('SoftwareApplication')) err(p, 'JSON-LD missing SoftwareApplication');
+  if (/\/(companies|government|wathiqa)\//.test(p) && !types.has('SoftwareApplication')) err(p, 'JSON-LD missing SoftwareApplication');
   if (/\/faq\/$/.test(p) && !types.has('FAQPage')) err(p, 'JSON-LD missing FAQPage');
   // Academic Accountant pages: the office's own node, never a product's; the hub carries its FAQ.
   if (/^\/(ar|en)\/academic-accountant\//.test(p)) {
@@ -201,6 +201,60 @@ const placeholderNotes = [];
 if (all.includes(`href="${PLACEHOLDER.siteUrl}/`)) placeholderNotes.push(`SITE_URL is a placeholder (${PLACEHOLDER.siteUrl})`);
 if (all.includes(PLACEHOLDER.email)) placeholderNotes.push(`CONTACT_EMAIL is a placeholder (${PLACEHOLDER.email})`);
 if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOINDEX=true: STAGING build, search engines are blocked (unset it for production)');
+
+// Wathiqa (docs/superpowers/specs/2026-12-01-wathiqa-product-design.md): the owner's rules of 1 Dec 2026 as checks.
+{
+  const WQ_SLUGS = ['', 'incoming-outgoing', 'arabic-ocr', 'search', 'referrals', 'permissions', 'backup-audit', 'faq'];
+  const NETWORK_BADGE = { ar: 'نسخة الشبكة', en: 'Network edition' };
+  const mainText = (html) =>
+    decode(
+      (html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '')
+        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' '),
+    );
+  const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const readDist = (rel) => (existsSync(join(dist, rel)) ? readFileSync(join(dist, rel), 'utf8') : '');
+
+  // Fingerprint and face login are left out everywhere (owner, 1 Dec 2026): pages, JSON-LD, llms files.
+  const BIOMETRIC = /بصمة|fingerprint|windows hello/i;
+  for (const f of [...htmlFiles, join(dist, 'llms.txt'), join(dist, 'llms-full.txt')]) {
+    if (existsSync(f) && BIOMETRIC.test(readFileSync(f, 'utf8'))) err(toUrlPath(f), 'no-biometrics: mentions fingerprint or face (Windows Hello) login');
+  }
+
+  for (const lang of ['ar', 'en']) {
+    for (const slug of WQ_SLUGS) {
+      const rel = join(lang, 'wathiqa', slug, 'index.html');
+      const page = `/${lang}/wathiqa/${slug ? `${slug}/` : ''}`;
+      const html = readDist(rel);
+      if (!html) {
+        err(page, 'wathiqa-pages: page missing');
+        continue;
+      }
+      const text = mainText(html);
+      // Wathiqa is Genoa Systems' product only, not Academic Accountant's.
+      if (/المحاسب الأكاديمي|Academic Accountant/.test(text)) err(page, 'wathiqa-not-aa: names Academic Accountant');
+      if (jsonLd(html).some((b) => b.includes('#academic-accountant'))) err(page, 'wathiqa-not-aa: Academic Accountant in its JSON-LD');
+      // Arabic pages call the product «وثيقة»: a Latin brand inside an Arabic sentence is reordered by right-to-left text.
+      if (lang === 'ar' && /\bWathiqa\b/.test(text)) err(page, 'wathiqa-arabic-name: Latin "Wathiqa" in an Arabic page');
+    }
+    const overview = readDist(join(lang, 'wathiqa', 'index.html'));
+    if (overview) {
+      const node = jsonLd(overview)
+        .flatMap((b) => JSON.parse(b)['@graph'] ?? [])
+        .find((n) => String(n['@id'] ?? '').endsWith('#software-wathiqa'));
+      if (!node) err(`/${lang}/wathiqa/`, 'wathiqa-node: no #software-wathiqa SoftwareApplication');
+      else {
+        if (!node.operatingSystem) err(`/${lang}/wathiqa/`, 'wathiqa-node: no operatingSystem');
+        if (!String(node.creator?.['@id'] ?? '').endsWith('/#organization')) err(`/${lang}/wathiqa/`, 'wathiqa-node: creator is not Genoa Systems');
+      }
+      if (!mainText(overview).includes(NETWORK_BADGE[lang])) err(`/${lang}/wathiqa/`, 'wathiqa-network-label: the referrals card has no Network edition badge');
+    }
+  }
+  if (!readDist('llms-full.txt').includes(`(${NETWORK_BADGE.ar})`) || !readDist('llms-full.txt').includes(`(${NETWORK_BADGE.en})`)) {
+    err('/llms-full.txt', 'wathiqa-network-label: the referrals feature is not marked Network edition');
+  }
+}
 
 // dist/_headers as Cloudflare Pages and Netlify read it: rules, each a URL pattern followed by its indented
 // "Name: value" lines. Checked one rule at a time, so one rule's headers never stand in for another's.

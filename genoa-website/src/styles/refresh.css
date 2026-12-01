@@ -1074,3 +1074,78 @@ h2.ruled::after {
 .home-aa .btn-primary:hover {
   background: #001b38;
 }
+
+/* =====================================================================
+   Wathiqa (وثيقة), Genoa Systems' Arabic electronic archive (Dec 2026): the app's blue, in the places Genoa Gov uses
+   its green. --wathiqa-ink is 8:1 or more on white and on --wathiqa-soft; --wathiqa carries icons and rules, not body text.
+   ===================================================================== */
+:root {
+  --wathiqa: #2a5bd7;
+  --wathiqa-ink: #1c3f99;
+  --wathiqa-soft: #e9f0fd;
+}
+.page-hero[data-product='wathiqa'],
+[dir='rtl'] .page-hero[data-product='wathiqa'] {
+  background:
+    radial-gradient(55% 75% at 50% -10%, rgb(42 91 215 / 14%), transparent 62%),
+    linear-gradient(180deg, #f3f6fd, #fff);
+}
+.page-hero[data-product='wathiqa']::before {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgb(42 91 215 / 7%) 33px 34px);
+}
+[data-product='wathiqa'] .eyebrow {
+  color: var(--wathiqa-ink);
+  background: var(--wathiqa-soft);
+}
+[data-product='wathiqa'] .answer-box {
+  border-inline-start-color: var(--wathiqa);
+}
+[data-product='wathiqa'] .card .icon,
+.card[data-product='wathiqa'] .icon {
+  background: var(--wathiqa-soft);
+  color: var(--wathiqa);
+}
+.card[data-product='wathiqa']:hover .icon {
+  background: var(--wathiqa);
+  color: #fff;
+}
+.card[data-product='wathiqa'] .more,
+[data-product='wathiqa'] .gallery-label:hover {
+  color: var(--wathiqa-ink);
+}
+.product-card[data-product='wathiqa'] {
+  border-top-color: var(--wathiqa);
+}
+.product-card[data-product='wathiqa'] .tag {
+  color: var(--wathiqa-ink);
+}
+.product-card[data-product='wathiqa'] .module-links svg {
+  color: var(--wathiqa);
+}
+.product-card[data-product='wathiqa'] .btn-primary {
+  background: linear-gradient(135deg, var(--wathiqa), var(--wathiqa-ink));
+  box-shadow: 0 6px 16px -6px rgb(42 91 215 / 55%);
+}
+.product-card[data-product='wathiqa'] .btn-primary:hover {
+  background: var(--wathiqa-ink);
+}
+[data-product='wathiqa'] :is(.section-head, .article section) > h2::after,
+[data-product='wathiqa'] h2.ruled::after {
+  border-color: var(--wathiqa);
+}
+[data-product='wathiqa'] .hero-icon {
+  background: linear-gradient(135deg, var(--wathiqa), var(--wathiqa-ink));
+  box-shadow: 0 8px 20px rgb(42 91 215 / 25%);
+}
+/* A Network edition feature, beside the optional-feature badge's place. */
+.badge-network {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--wathiqa-ink);
+  background: var(--wathiqa-soft);
+  border: 1px solid rgb(42 91 215 / 30%);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  vertical-align: middle;
+}

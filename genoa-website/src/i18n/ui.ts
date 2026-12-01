@@ -40,6 +40,18 @@ export const ui = {
   inShort: { ar: 'باختصار', en: 'In short' },
   keyFacts: { ar: 'معلومات سريعة', en: 'Key facts' },
   optionalBadge: { ar: 'ميزة اختيارية', en: 'Optional feature' },
+  /** A feature of Wathiqa's Network edition (Feature.network); part of every Network licence (owner, 1 Dec 2026). */
+  networkBadge: { ar: 'نسخة الشبكة', en: 'Network edition' },
+  networkNote: {
+    ar: 'هذه الميزة جزء من نسخة الشبكة من «وثيقة»، ومشمولة في كل ترخيص لنسخة الشبكة.',
+    en: 'This feature is part of the Wathiqa Network edition and is included in every Network licence.',
+  },
+  /** Wathiqa's free trial (30 days, one PC, up to 500 pages), requested on WhatsApp. */
+  wathiqaTrial: { ar: 'اطلب نسخة تجريبية مجانية لمدة 30 يوماً', en: 'Request a free 30-day trial' },
+  wathiqaTrialPrefill: {
+    ar: 'مرحباً، أرغب بتجربة نظام «وثيقة» للأرشفة الإلكترونية مجاناً لمدة 30 يوماً.',
+    en: 'Hello, I would like the free 30-day trial of the Wathiqa electronic archive.',
+  },
   optionalNote: {
     ar: 'هذه ميزة اختيارية: معطّلة افتراضياً، وتُفعَّل لكل شركة على حدة عند الحاجة.',
     en: 'This is an optional feature: it is off by default and is switched on per organisation when needed.',

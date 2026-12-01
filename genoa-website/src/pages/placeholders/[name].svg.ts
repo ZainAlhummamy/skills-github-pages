@@ -11,7 +11,7 @@ export const getStaticPaths: GetStaticPaths = () => {
   const items: Item[] = [{ name: 'home', en: 'Genoa · Genoa Gov', ar: 'Genoa و Genoa Gov', accent: '#33415a' }];
   for (const p of productList) {
     const accent = p.accent;
-    items.push({ name: `${p.id}-overview`, en: p.brand, ar: p.brand, accent });
+    items.push({ name: `${p.id}-overview`, en: p.overview.en.productName, ar: p.overview.ar.productName, accent });
     for (const f of p.features) {
       items.push({ name: `${p.id}-${f.slug}`, en: f.content.en.navLabel, ar: f.content.ar.navLabel, accent });
     }

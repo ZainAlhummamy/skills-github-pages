@@ -92,7 +92,7 @@ export const catalog = (lang: Lang): CatalogPage[] => {
           o.answer,
           sectionsText([o.whatIs, o.whoFor]),
           `## ${o.modulesHeading}\n\n${o.modulesIntro}\n\n${p.features
-            .map((f) => `- ${f.content[lang].navLabel}${f.optional ? ` (${t('optionalBadge', lang)})` : ''}${f.ai ? ` (${t('aiBadge', lang)})` : ''}: ${f.content[lang].cardSummary}`)
+            .map((f) => `- ${f.content[lang].navLabel}${f.optional ? ` (${t('optionalBadge', lang)})` : ''}${f.network ? ` (${t('networkBadge', lang)})` : ''}${f.ai ? ` (${t('aiBadge', lang)})` : ''}: ${f.content[lang].cardSummary}`)
             .join('\n')}`,
           o.keyFacts.map((k) => `- ${k.label}: ${k.value}`).join('\n'),
           sectionsText(o.sections),
@@ -111,6 +111,7 @@ export const catalog = (lang: Lang): CatalogPage[] => {
           [
             c.answer,
             f.optional ? t('optionalNote', lang) : '',
+            f.network ? t('networkNote', lang) : '',
             c.keyFacts.map((k) => `- ${k.label}: ${k.value}`).join('\n'),
             sectionsText(c.sections),
             `## ${t('questionsAbout', lang)} ${c.navLabel}\n\n${faqText(c.faqs)}`,
