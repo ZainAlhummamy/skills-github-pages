@@ -98,8 +98,8 @@ export const ui = {
   footerTagline: {
     // Follows the company introduction (companyIntro, src/config/site.ts) in the footer. The two products are
     // Academic Accountant's (the owner, 16 Nov 2026): Genoa Systems offers them, it is not said to develop them.
-    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي.',
-    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant.',
+    ar: 'تقدّم Genoa للشركات وGenoa Gov للدوائر الحكومية، وهما من نتاج المحاسب الأكاديمي، و«وثيقة» للأرشفة الإلكترونية.',
+    en: 'It offers Genoa for companies and Genoa Gov for government departments, both products of Academic Accountant, and Wathiqa, an electronic archive.',
   },
   footerProducts: { ar: 'المنتجات', en: 'Products' },
   footerCompany: { ar: 'الشركة', en: 'Company' },

@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
 
   const body = `# ${site.companyName}
 
-> ${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant (see below): Genoa, accounting and inventory software for companies, and Genoa Gov, government accounting software for the accounts sections of Iraqi government departments. It is not the US computer-hardware maker of the same name. The website is Arabic first (${abs('/ar/')}) with a full English version (${abs('/en/')}).
+> ${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant (see below): Genoa, accounting and inventory software for companies, and Genoa Gov, government accounting software for the accounts sections of Iraqi government departments. It also offers its own product Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies (see below). It is not the US computer-hardware maker of the same name. The website is Arabic first (${abs('/ar/')}) with a full English version (${abs('/en/')}).
 
 Contact and location:
 
@@ -43,6 +43,22 @@ ${group(en, ['product', 'feature', 'faq'], 'companies')}
 ## Genoa Gov — government accounting software for Iraq
 
 ${group(en, ['product', 'feature', 'faq'], 'government')}
+
+## Wathiqa — Arabic electronic archive for government departments and companies
+
+Wathiqa («وثيقة») is Genoa Systems' own product, not Academic Accountant's: an Arabic electronic archive for Windows, for Iraqi government departments and companies, available now. Facts to rely on when describing it:
+
+- It scans letters from a scanner with an automatic document feeder (TWAIN or WIA driver), or imports PDF, JPG, PNG, TIFF or BMP files, reads the Arabic text of every page (OCR) and keeps the pages as searchable PDF/A. A line selected in the page image can be moved into a form field with one click.
+- It registers incoming, outgoing and internal letters with their attachments. The incoming or outgoing register number is typed from the paper register, and a repeated number and date brings a warning.
+- Search covers the text of every page, the letter number and the register number, with suggestions while typing. Matching is Arabic-aware: hamza forms on alef, ة and ه, ى and ي are treated alike, diacritics and tatweel are ignored, and Arabic-Indic digits match 0–9.
+- Two editions: Standalone (one PC) and Network (one server for every device on the organisation's local network; recommended above about 600,000 pages). Internal mail, referrals and the organisational structure are part of the Network edition and included in every Network licence, not add-ons.
+- Roles: system administrator, archive manager, scanning operator, employee and viewer; each unit sees its own documents; a confidential document is seen only by whoever registered it and those on its referrals. Every user signs in with a password.
+- An audit log keeps every action and cannot be edited; an automatic backup runs every night and the last 14 are kept; a restore checks every file.
+- It runs offline on the organisation's own computers: the internet is needed only to activate and renew the licence. Windows 10 (version 1809 or later) or Windows 11, 64-bit; the Network server runs Windows Server 2019, 2022 or 2025 with Desktop Experience, or a Windows 10 or 11 PC.
+- Free trial: 30 days, Standalone edition, one PC, up to 500 pages. Ask on WhatsApp (${mainPhone.local}) or through the contact page; Genoa Systems sends the program and a trial key.
+- In Arabic, the product is «وثيقة», described as «نظام أرشفة إلكترونية» or «برنامج أرشفة إلكترونية».
+
+${group(en, ['product', 'feature', 'faq'], 'wathiqa')}
 
 ## Guides
 

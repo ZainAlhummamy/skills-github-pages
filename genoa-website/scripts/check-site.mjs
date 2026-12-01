@@ -251,6 +251,32 @@ if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOI
       if (!mainText(overview).includes(NETWORK_BADGE[lang])) err(`/${lang}/wathiqa/`, 'wathiqa-network-label: the referrals card has no Network edition badge');
     }
   }
+  // Wathiqa across the site: the company's description, the menu, the home page, the contact form and llms.txt.
+  const INTRO = { ar: 'Genoa Systems شركة عراقية لبرمجيات المحاسبة', en: 'Genoa Systems is an Iraqi accounting-software company' };
+  const WQ_NAME = { ar: 'وثيقة', en: 'Wathiqa' };
+  for (const lang of ['ar', 'en']) {
+    const home = readDist(join(lang, 'index.html'));
+    const org = jsonLd(home)
+      .flatMap((b) => JSON.parse(b)['@graph'] ?? [])
+      .find((n) => n['@type'] === 'Organization');
+    const description = String(org?.description ?? '');
+    if (!description.includes(WQ_NAME[lang])) err(`/${lang}/`, 'wathiqa-org: the Organization description does not name Wathiqa');
+    if (!description.startsWith(INTRO[lang])) err(`/${lang}/`, 'wathiqa-org: the Organization description no longer starts with the company introduction');
+    const homeMain = home.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '';
+    for (const slug of WQ_SLUGS.filter((x) => x !== 'faq')) {
+      const href = `/${lang}/wathiqa/${slug ? `${slug}/` : ''}`;
+      if (!homeMain.includes(`href="${href}"`)) err(`/${lang}/`, `wathiqa-home: no link to ${href}`);
+    }
+    if (!/<option value="wathiqa"/.test(readDist(join(lang, 'contact', 'index.html')))) err(`/${lang}/contact/`, 'wathiqa-contact: no Wathiqa choice in the form');
+  }
+  for (const f of htmlFiles) {
+    const p = toUrlPath(f);
+    const lang = p.split('/')[1];
+    if (!['ar', 'en'].includes(lang)) continue;
+    const header = readFileSync(f, 'utf8').match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? '';
+    if (!header.includes(`href="/${lang}/wathiqa/"`)) err(p, 'wathiqa-nav: the header has no Wathiqa link');
+  }
+  if (!/\n## Wathiqa/.test(readDist('llms.txt'))) err('/llms.txt', 'wathiqa-llms: no Wathiqa section');
   if (!readDist('llms-full.txt').includes(`(${NETWORK_BADGE.ar})`) || !readDist('llms-full.txt').includes(`(${NETWORK_BADGE.en})`)) {
     err('/llms-full.txt', 'wathiqa-network-label: the referrals feature is not marked Network edition');
   }

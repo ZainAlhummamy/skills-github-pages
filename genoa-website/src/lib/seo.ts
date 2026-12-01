@@ -42,8 +42,8 @@ export const organizationNode = (lang: Lang): Node => {
     // Leads with what sets this Genoa Systems apart from the defunct US hardware maker of the same name.
     description:
       lang === 'ar'
-        ? `${companyIntro('ar')}. تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa، برنامج محاسبة ومخازن للشركات يعتمد دليل حسابات النظام المحاسبي الموحد ويمكنه إعداد القوائم المالية وفق IFRS، وGenoa Gov، برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية.`
-        : `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, accounting and inventory software for companies that uses the Unified Accounting System chart of accounts and can prepare IFRS-based financial statements, and Genoa Gov, government accounting software for the accounts sections of government departments.`,
+        ? `${companyIntro('ar')}. تقدّم برنامجين محاسبيين منفصلين للسوق العراقي، هما من نتاج المحاسب الأكاديمي: Genoa، برنامج محاسبة ومخازن للشركات يعتمد دليل حسابات النظام المحاسبي الموحد ويمكنه إعداد القوائم المالية وفق IFRS، وGenoa Gov، برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية. وتقدّم Genoa Systems أيضاً «وثيقة»، نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات: يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر، ويجد الكتاب بكلمة من داخله.`
+        : `${companyIntro('en')}. It offers two separate accounting products for the Iraqi market, built on the accounting and technology expertise of Academic Accountant: Genoa, accounting and inventory software for companies that uses the Unified Accounting System chart of accounts and can prepare IFRS-based financial statements, and Genoa Gov, government accounting software for the accounts sections of government departments. Genoa Systems also offers Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies: it scans letters and reads their Arabic text, registers incoming and outgoing letters, and finds a letter by a word inside it.`,
     // TODO(owner): the city (src/config/site.ts, city). Until then the address names the country only.
     address: {
       '@type': 'PostalAddress',
@@ -54,8 +54,8 @@ export const organizationNode = (lang: Lang): Node => {
     areaServed: { '@type': 'Country', name: site.areaServed.en, identifier: site.areaServed.code },
     knowsAbout:
       lang === 'ar'
-        ? ['المحاسبة', 'المحاسبة الحكومية', 'إدارة المخازن', 'برامج المحاسبة في العراق', 'النظام المحاسبي الموحد', 'المعايير الدولية لإعداد التقارير المالية (IFRS)', 'الذكاء الاصطناعي في المحاسبة']
-        : ['Accounting software', 'Government accounting', 'Inventory management', 'Accounting in Iraq', 'Iraqi Unified Accounting System', 'International Financial Reporting Standards (IFRS)', 'Artificial intelligence in accounting'],
+        ? ['المحاسبة', 'المحاسبة الحكومية', 'إدارة المخازن', 'برامج المحاسبة في العراق', 'النظام المحاسبي الموحد', 'المعايير الدولية لإعداد التقارير المالية (IFRS)', 'الذكاء الاصطناعي في المحاسبة', 'الأرشفة الإلكترونية']
+        : ['Accounting software', 'Government accounting', 'Inventory management', 'Accounting in Iraq', 'Iraqi Unified Accounting System', 'International Financial Reporting Standards (IFRS)', 'Artificial intelligence in accounting', 'Electronic archiving'],
     ...(email || phone
       ? {
           contactPoint: {

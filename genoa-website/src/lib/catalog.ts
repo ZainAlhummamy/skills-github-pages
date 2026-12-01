@@ -71,6 +71,7 @@ export const catalog = (lang: Lang): CatalogPage[] => {
         h.answer,
         `## ${h.products.companies.heading}\n\n${h.products.companies.body}`,
         `## ${h.products.government.heading}\n\n${h.products.government.body}`,
+        `## ${h.wathiqa.heading}\n\n${h.wathiqa.body}`,
         `## ${aaOnHome[lang].heading}\n\n${aaOnHome[lang].body}\n\n${aaOnHome[lang].offers.map((o) => `- ${o.text}`).join('\n')}`,
         `## ${h.ai.heading}\n\n${h.ai.intro} ${h.ai.note}`,
         `## ${h.compare.heading}\n\n${h.compare.intro}\n\n- Genoa — ${h.compare.rowLabels.for}: ${h.compare.genoa.for}. ${h.compare.rowLabels.modules}: ${h.compare.genoa.modules}. ${h.compare.rowLabels.distinctive}: ${h.compare.genoa.distinctive}.\n- Genoa Gov — ${h.compare.rowLabels.for}: ${h.compare.gov.for}. ${h.compare.rowLabels.modules}: ${h.compare.gov.modules}. ${h.compare.rowLabels.distinctive}: ${h.compare.gov.distinctive}.`,

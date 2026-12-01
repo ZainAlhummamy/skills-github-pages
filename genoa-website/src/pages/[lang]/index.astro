@@ -20,6 +20,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const h = home[lang];
+const wq = products.wathiqa;
 const og = `/og/og-home-${lang}.png`;
 // Comparison table column headings (product names, the same in both languages).
 const columns = ['Genoa', 'Genoa Gov'];
@@ -30,7 +31,7 @@ const jsonld = pageGraph({
   pathname: path(lang),
   title: h.title,
   description: h.description,
-  about: ['companies', 'government'],
+  about: ['companies', 'government', 'wathiqa'],
   // The office whose expertise the two products were built on (the hero's by-line and its own section).
   mentions: [ids.academicAccountant],
   image: abs(og),
@@ -52,10 +53,10 @@ const jsonld = pageGraph({
           <a class="btn btn-wa" href={whatsappLink(t('whatsappPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('whatsapp', lang)}</a>
         </div>
         <div class="answer-products">
-          {accountingProducts.map((p) => (
+          {productList.map((p) => (
             <div class="answer-product" data-product={p.id}>
               <span class="product-chip">{p.label[lang]}</span>
-              <p class="answer">{h.answerParts[p.id as 'companies' | 'government']}</p>
+              <p class="answer">{h.answerParts[p.id]}</p>
             </div>
           ))}
         </div>
@@ -94,6 +95,32 @@ const jsonld = pageGraph({
           </section>
         );
       })}
+    </div>
+  </div>
+
+  {/* Wathiqa: Genoa Systems' own product, after the two accounting products (the owner, 1 Dec 2026). */}
+  <div class="section home-wathiqa">
+    <div class="container">
+      <section class="product-card" data-product="wathiqa" aria-labelledby="what-wathiqa" data-reveal>
+        <span class="tag">{wq.label[lang]}</span>
+        <h2 id="what-wathiqa">{h.wathiqa.heading}</h2>
+        <p>{h.wathiqa.body}</p>
+        <ul class="module-links module-links-wide">
+          {wq.features.map((f) => (
+            <li>
+              <a href={path(lang, wq.id, f.slug)}>
+                <Icon name={f.icon} />
+                <span>{f.content[lang].navLabel}</span>
+                {f.network && <span class="badge-network">{t('networkBadge', lang)}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={path(lang, wq.id)}>{h.wathiqa.cta}</a>
+          <a class="btn btn-wa" href={whatsappLink(t('wathiqaTrialPrefill', lang))} rel="noopener" target="_blank"><Icon name="whatsapp" />{t('wathiqaTrial', lang)}</a>
+        </div>
+      </section>
     </div>
   </div>
 
