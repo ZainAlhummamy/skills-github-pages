@@ -248,7 +248,6 @@ if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOI
         if (!node.operatingSystem) err(`/${lang}/wathiqa/`, 'wathiqa-node: no operatingSystem');
         if (!String(node.creator?.['@id'] ?? '').endsWith('/#organization')) err(`/${lang}/wathiqa/`, 'wathiqa-node: creator is not Genoa Systems');
       }
-      if (!mainText(overview).includes(NETWORK_BADGE[lang])) err(`/${lang}/wathiqa/`, 'wathiqa-network-label: the referrals card has no Network edition badge');
     }
   }
   // Wathiqa across the site: the company's description, the menu, the home page, the contact form and llms.txt.
@@ -291,8 +290,64 @@ if (all.includes('content="noindex, nofollow"')) placeholderNotes.push('SITE_NOI
     if (existsSync(file)) sizes.add(statSync(file).size);
   }
   if (sizes.size && sizes.size < 3) err('src/content/screenshots.json', 'wathiqa-shots: two Wathiqa screenshots are the same image');
-  if (!readDist('llms-full.txt').includes(`(${NETWORK_BADGE.ar})`) || !readDist('llms-full.txt').includes(`(${NETWORK_BADGE.en})`)) {
-    err('/llms-full.txt', 'wathiqa-network-label: the referrals feature is not marked Network edition');
+  // Final review fixes (1 Dec 2026).
+  const linkText = (html) => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const REFERRALS_LINE = { ar: '- الإحالات والبريد الداخلي (نسخة الشبكة):', en: '- Referrals and internal mail (Network edition):' };
+  for (const lang of ['ar', 'en']) {
+    // The Network badge sits on the referrals entry itself: its card on the overview, its link in the home section.
+    const overview = readDist(join(lang, 'wathiqa', 'index.html'));
+    const at = overview.indexOf(`href="/${lang}/wathiqa/referrals/"`);
+    const card = at < 0 ? '' : overview.slice(overview.lastIndexOf('<li', at), overview.indexOf('</li>', at));
+    if (!card.includes('class="badge-network"')) err(`/${lang}/wathiqa/`, 'wathiqa-network-label: the referrals card has no Network edition badge');
+    const home = readDist(join(lang, 'index.html'));
+    const homeLink = home.match(new RegExp(`<a href="/${lang}/wathiqa/referrals/"[^>]*>[\\s\\S]*?</a>`))?.[0] ?? '';
+    if (!homeLink.includes('class="badge-network"')) err(`/${lang}/`, 'wathiqa-network-label: the home referrals link has no Network edition badge');
+    if (!readDist('llms-full.txt').includes(REFERRALS_LINE[lang])) err('/llms-full.txt', `wathiqa-network-label: no "${REFERRALS_LINE[lang]}" line`);
+
+    // The duplicate warning is about the letter's own number and date; a repeated register number is refused.
+    const reg = mainText(readDist(join(lang, 'wathiqa', 'incoming-outgoing', 'index.html')));
+    const DUP = { ar: 'برقم الكتاب وتاريخه نفسيهما', en: 'same letter number and date' };
+    const WRONG = { ar: 'مع تحذير عند التكرار', en: 'with a duplicate warning' };
+    if (!reg.includes(DUP[lang])) err(`/${lang}/wathiqa/incoming-outgoing/`, 'wathiqa-duplicate: the warning is not said to be about the letter number and date');
+    if (reg.includes(WRONG[lang])) err(`/${lang}/wathiqa/incoming-outgoing/`, 'wathiqa-duplicate: the register number is said to bring a duplicate warning');
+
+    // A Wathiqa visitor's way in: WhatsApp messages about Wathiqa, a trial link on every page, no Genoa security page.
+    for (const slug of WQ_SLUGS) {
+      const page = `/${lang}/wathiqa/${slug ? `${slug}/` : ''}`;
+      const html = readDist(join(lang, 'wathiqa', slug, 'index.html'));
+      const texts = [...html.matchAll(/href="https:\/\/wa\.me\/\d+\?text=([^"]*)"/g)].map((m) => decodeURIComponent(decode(m[1])));
+      if (texts.some((x) => x.includes('Genoa'))) err(page, 'wathiqa-contact: a WhatsApp message about Genoa');
+      if (!texts.some((x) => x.includes(WQ_NAME[lang]))) err(page, 'wathiqa-contact: no WhatsApp trial link');
+      if ((html.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? '').includes(`href="/${lang}/security-backups/"`)) err(page, 'wathiqa-contact: links the Genoa security page');
+    }
+    const contactAnswer = linkText(readDist(join(lang, 'contact', 'index.html')).match(/<p class="answer"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
+    if (!contactAnswer.split('.')[0].includes(WQ_NAME[lang])) err(`/${lang}/contact/`, 'wathiqa-contact: the answer\'s first sentence does not name Wathiqa');
+
+    // The about page's "what does Genoa Systems offer?" section names Wathiqa.
+    const about = readDist(join(lang, 'about', 'index.html'));
+    const OFFER = { ar: 'ماذا تقدّم Genoa Systems؟', en: 'What does Genoa Systems offer?' };
+    const from = about.indexOf(OFFER[lang]);
+    const offer = from < 0 ? '' : about.slice(from, about.indexOf('<h2', from + 1));
+    if (!offer.includes(WQ_NAME[lang])) err(`/${lang}/about/`, 'wathiqa-about: the "what does Genoa Systems offer?" section does not name Wathiqa');
+  }
+  for (const f of htmlFiles) {
+    const p = toUrlPath(f);
+    const html = readFileSync(f, 'utf8');
+    // The footer line: no sentence that names Academic Accountant may name Wathiqa (owner, 1 Dec 2026: not its product).
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const tagline = linkText(footer.match(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/)?.[1] ?? '');
+    if (tagline.split('.').some((x) => /المحاسب الأكاديمي|Academic Accountant/.test(x) && /وثيقة|Wathiqa/.test(x))) {
+      err(p, 'wathiqa-not-aa: the footer names Wathiqa in a sentence about Academic Accountant');
+    }
+    // Arabic link text names the product «وثيقة» in guillemets (bare, it reads as the common noun «a document»); the
+    // header's two-line link is the one exception.
+    if (p.startsWith('/ar/')) {
+      for (const m of html.matchAll(/<a\b([^>]*)href="\/ar\/wathiqa\/[^"]*"([^>]*)>([\s\S]*?)<\/a>/g)) {
+        const t = linkText(m[3]);
+        if (/nav-two-line/.test(m[1] + m[2])) continue;
+        if (t.includes('وثيقة') && !t.includes('«وثيقة»')) err(p, `wathiqa-arabic-name: link text "${t}" without «»`);
+      }
+    }
   }
 }
 

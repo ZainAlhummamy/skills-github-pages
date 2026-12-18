@@ -1,10 +1,10 @@
 {
   "/ar/": {
-    "hash": "b15daae79358ab5a",
+    "hash": "fc61d513530de754",
     "modified": "2026-12-18"
   },
   "/ar/about/": {
-    "hash": "f2f6907b2f590fb9",
+    "hash": "3f744a86c63be786",
     "modified": "2026-12-18"
   },
   "/ar/academic-accountant/": {
@@ -64,8 +64,8 @@
     "modified": "2026-11-16"
   },
   "/ar/contact/": {
-    "hash": "01ec1c9635cffce9",
-    "modified": "2026-12-01"
+    "hash": "79a3e2138aadd38a",
+    "modified": "2026-12-18"
   },
   "/ar/government/": {
     "hash": "e9c1b13a2c3634aa",
@@ -112,43 +112,43 @@
     "modified": "2026-11-11"
   },
   "/ar/wathiqa/": {
-    "hash": "bad638cb7dd933e4",
-    "modified": "2026-12-01"
+    "hash": "ee71204812baad53",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/arabic-ocr/": {
-    "hash": "14df7059d5830eb4",
-    "modified": "2026-12-01"
+    "hash": "7ae11c6ea2cbc948",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/backup-audit/": {
-    "hash": "6ada29a7679696f6",
-    "modified": "2026-12-01"
+    "hash": "8e177a33071b5e56",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/faq/": {
-    "hash": "7917ec773433bbf2",
-    "modified": "2026-12-01"
+    "hash": "65e463c5fe7c2572",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/incoming-outgoing/": {
-    "hash": "71400976fc3b1e6f",
-    "modified": "2026-12-01"
+    "hash": "23617b3740768620",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/permissions/": {
-    "hash": "93e52a8e1c06d2ec",
-    "modified": "2026-12-01"
+    "hash": "e7e8d7013a8e7b87",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/referrals/": {
-    "hash": "aaf303704b6c93d3",
-    "modified": "2026-12-01"
+    "hash": "54b92eb25d0a358a",
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/search/": {
-    "hash": "a4b6ae5408c1c2b6",
-    "modified": "2026-12-01"
+    "hash": "3dd1915b9dd51768",
+    "modified": "2026-12-18"
   },
   "/en/": {
     "hash": "20519da4bd0a4711",
     "modified": "2026-12-18"
   },
   "/en/about/": {
-    "hash": "49bffa36c88b468e",
+    "hash": "378926e28509b903",
     "modified": "2026-12-18"
   },
   "/en/academic-accountant/": {
@@ -208,8 +208,8 @@
     "modified": "2026-11-16"
   },
   "/en/contact/": {
-    "hash": "d7f755a0541ae1c5",
-    "modified": "2026-12-01"
+    "hash": "739551068c609834",
+    "modified": "2026-12-18"
   },
   "/en/government/": {
     "hash": "66451a0c0a2aebe7",
@@ -268,12 +268,12 @@
     "modified": "2026-12-01"
   },
   "/en/wathiqa/faq/": {
-    "hash": "d8d22c9e4b1879fc",
-    "modified": "2026-12-01"
+    "hash": "d8640c579b346579",
+    "modified": "2026-12-18"
   },
   "/en/wathiqa/incoming-outgoing/": {
-    "hash": "c6e90988f2902198",
-    "modified": "2026-12-01"
+    "hash": "aa15eee943692392",
+    "modified": "2026-12-18"
   },
   "/en/wathiqa/permissions/": {
     "hash": "165dc68eff39bce9",

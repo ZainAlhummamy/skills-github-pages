@@ -403,6 +403,8 @@ export const about: L<ArticleContent> = {
           'Genoa Gov برنامج محاسبة حكومية لأقسام الحسابات في الدوائر الحكومية العراقية، يغطي المستندات وسلسلة المصادقة، وتعديل المستندات المرحّلة مع سجل تدقيق كامل، والموازنة، والصكوك، والغلق الشهري والسنوي، ومكتبة التشريعات، مع قاعدة بيانات مستقلة لكل دائرة.',
           // AI: the two features the owner confirmed on 13 Nov 2026 (CONTENT-GUIDE.md section 1).
           'وقد بُني النظامان وفق الخبرات المحاسبية والتقنية للمحاسب الأكاديمي، بأحدث التقنيات ومع ذكاء اصطناعي موجّه للأعمال المحاسبية والمالية. ففي Genoa مساعد ذكي يساعد المستخدم داخل البرنامج، وميزة تضيف الفاتورة مباشرة من صورتها.',
+          // Wathiqa: Genoa Systems' own product (the owner, 1 Dec 2026), after the two accounting products.
+          'وتقدّم Genoa Systems أيضاً «وثيقة»، نظام أرشفة إلكترونية عربي للدوائر الحكومية والشركات: يمسح الكتب ويقرأ نصها العربي، ويسجّل الوارد والصادر، ويجد الكتاب بكلمة من داخله.',
         ],
       },
       {
@@ -442,6 +444,8 @@ export const about: L<ArticleContent> = {
           'Genoa Gov is government accounting software for the accounts sections of Iraqi government departments. It covers vouchers and their approval workflow, amendment of posted vouchers with a full audit trail, budgets, cheques, month-end and year-end closing, and a legislation library, with a separate database for each office.',
           // AI: the two features the owner confirmed on 13 Nov 2026 (CONTENT-GUIDE.md section 1).
           'Both were built on the accounting and technology expertise of Academic Accountant, with the latest technology and with AI designed for accounting and financial work: Genoa has an AI assistant that helps the user inside the software, and a feature that adds an invoice directly from an image of it.',
+          // Wathiqa: Genoa Systems' own product (the owner, 1 Dec 2026), after the two accounting products.
+          "Genoa Systems also offers Wathiqa (وثيقة), an Arabic electronic archive for government departments and companies: it scans letters and reads their Arabic text, registers incoming and outgoing letters, and finds a letter by a word inside it.",
         ],
       },
       {
@@ -525,7 +529,7 @@ export const contact: L<ContactContent> = {
       `اطلب عرضاً توضيحياً لبرنامج Genoa للشركات أو Genoa Gov للدوائر الحكومية. اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج وسنتواصل معك.`,
     h1: 'احجز عرضاً توضيحياً',
     answer:
-      `لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov، اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج في هذه الصفحة. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك. ولنظام «وثيقة» للأرشفة الإلكترونية نسخة تجريبية مجانية لمدة 30 يوماً، اطلبها بالطريقة نفسها.`,
+      `لحجز عرض توضيحي لبرنامج Genoa أو Genoa Gov أو نظام «وثيقة»، اتصل بنا أو راسلنا على واتساب على الرقم ${mainPhone.local}، أو املأ النموذج في هذه الصفحة. سنتواصل معك لتحديد موعد يناسبك، ونركّز في العرض على الوحدات التي تهمّ شركتك أو دائرتك. ولنظام «وثيقة» للأرشفة الإلكترونية نسخة تجريبية مجانية لمدة 30 يوماً، اطلبها بالطريقة نفسها.`,
     formHeading: 'نموذج طلب العرض',
     fields: {
       name: 'الاسم الكامل',
@@ -586,7 +590,7 @@ export const contact: L<ContactContent> = {
       `Request a demo of Genoa for companies or Genoa Gov for government departments. Call or WhatsApp us on ${mainPhone.local}, or fill in the form and we will arrange a time.`,
     h1: 'Book a demo of Genoa or Genoa Gov',
     answer:
-      `To book a demo of Genoa or Genoa Gov, call or WhatsApp us on ${mainPhone.local}, or fill in the form on this page. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department. Wathiqa, our electronic archive, also has a free 30-day trial: ask for it the same way.`,
+      `To book a demo of Genoa, Genoa Gov or Wathiqa, call or WhatsApp us on ${mainPhone.local}, or fill in the form on this page. We will contact you to arrange a convenient time, and the demo will focus on the modules that matter to your company or department. Wathiqa, our electronic archive, also has a free 30-day trial: ask for it the same way.`,
     formHeading: 'Demo request form',
     fields: {
       name: 'Full name',
