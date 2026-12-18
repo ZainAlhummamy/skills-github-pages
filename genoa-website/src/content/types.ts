@@ -202,4 +202,5 @@ export type IconKey =
   | 'mail'
   | 'search'
   | 'send'
-  | 'lock';
+  | 'lock'
+  | 'payroll';

@@ -1,11 +1,11 @@
 {
   "/ar/": {
-    "hash": "d8f4c4b2ad9b312c",
-    "modified": "2026-12-01"
+    "hash": "b15daae79358ab5a",
+    "modified": "2026-12-18"
   },
   "/ar/about/": {
-    "hash": "e57878b08d9b1f6f",
-    "modified": "2026-12-01"
+    "hash": "f2f6907b2f590fb9",
+    "modified": "2026-12-18"
   },
   "/ar/academic-accountant/": {
     "hash": "603060342d02cd31",
@@ -16,7 +16,7 @@
     "modified": "2026-12-01"
   },
   "/ar/companies/": {
-    "hash": "a0cb76f50d3d6fe3",
+    "hash": "1c8f22ff7a6a503f",
     "modified": "2026-12-18"
   },
   "/ar/companies/accounting/": {
@@ -32,8 +32,8 @@
     "modified": "2026-11-16"
   },
   "/ar/companies/faq/": {
-    "hash": "422d1ee8fff7007c",
-    "modified": "2026-11-16"
+    "hash": "9cf40f8e4d7d658c",
+    "modified": "2026-12-18"
   },
   "/ar/companies/inventory/": {
     "hash": "54aa3614f2b6a5b5",
@@ -51,6 +51,10 @@
     "hash": "f44cd7cba45a296f",
     "modified": "2026-11-16"
   },
+  "/ar/companies/payroll/": {
+    "hash": "f108275a3b5ad0dd",
+    "modified": "2026-12-18"
+  },
   "/ar/companies/sales-purchasing/": {
     "hash": "8cc34441a9e5cf62",
     "modified": "2026-11-16"
@@ -64,8 +68,8 @@
     "modified": "2026-12-01"
   },
   "/ar/government/": {
-    "hash": "0b9482bd848e8088",
-    "modified": "2026-11-16"
+    "hash": "e9c1b13a2c3634aa",
+    "modified": "2026-12-18"
   },
   "/ar/government/budgets/": {
     "hash": "d37b8de55d18d3de",
@@ -140,12 +144,12 @@
     "modified": "2026-12-01"
   },
   "/en/": {
-    "hash": "4af371756064638b",
-    "modified": "2026-12-01"
+    "hash": "20519da4bd0a4711",
+    "modified": "2026-12-18"
   },
   "/en/about/": {
-    "hash": "511d54727d428627",
-    "modified": "2026-12-01"
+    "hash": "49bffa36c88b468e",
+    "modified": "2026-12-18"
   },
   "/en/academic-accountant/": {
     "hash": "a7a99abda6424640",
@@ -156,7 +160,7 @@
     "modified": "2026-12-01"
   },
   "/en/companies/": {
-    "hash": "8b49a3bf2277084d",
+    "hash": "4f892584d3ccc986",
     "modified": "2026-12-18"
   },
   "/en/companies/accounting/": {
@@ -172,8 +176,8 @@
     "modified": "2026-11-16"
   },
   "/en/companies/faq/": {
-    "hash": "a3b4a734e87dc5b8",
-    "modified": "2026-11-16"
+    "hash": "91149a2c02ade97e",
+    "modified": "2026-12-18"
   },
   "/en/companies/inventory/": {
     "hash": "50afde5d7d66beaf",
@@ -191,6 +195,10 @@
     "hash": "ebc316a4b0fac7c3",
     "modified": "2026-11-16"
   },
+  "/en/companies/payroll/": {
+    "hash": "b575943abdcd289e",
+    "modified": "2026-12-18"
+  },
   "/en/companies/sales-purchasing/": {
     "hash": "ce65688d2d4ac935",
     "modified": "2026-11-16"
@@ -204,8 +212,8 @@
     "modified": "2026-12-01"
   },
   "/en/government/": {
-    "hash": "22259408d121044b",
-    "modified": "2026-11-16"
+    "hash": "66451a0c0a2aebe7",
+    "modified": "2026-12-18"
   },
   "/en/government/budgets/": {
     "hash": "36369f38e5af88c0",

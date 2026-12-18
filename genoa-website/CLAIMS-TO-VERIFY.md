@@ -148,8 +148,7 @@ The owner's promo video (`public/video/genoa-promo.mp4`, 1:36, Arabic) plays on 
 things the site does not say yet. The site's text was **not** changed to match it; confirm each before it is
 written into the pages:
 
-- **Payroll** («كشف الرواتب بالاستحقاقات والاستقطاعات») and «نظام واحد لحسابات شركتك ومخازنها ورواتبها»: no Genoa
-  page mentions payroll.
+- ~~**Payroll**~~: confirmed by the owner (18 Dec 2026) and added as a core module; see "Payroll" below.
 - **"No servers or installation: a browser and an internet connection are enough"** («لا خوادم ولا برامج تُنصَّب»):
   the FAQ "Is the software cloud-based, or installed on our own computers?" is still unanswered, and
   `SoftwareApplication.operatingSystem` is unset.
@@ -158,6 +157,26 @@ written into the pages:
 - **Users and permissions per role**, **each company separate with its own data**.
 
 The section's own text (`video.intro`) names only screens the site already describes.
+
+## Payroll (added 18 Dec 2026)
+
+The owner confirmed that payroll is in Genoa. The page `/ar/companies/payroll/` (`src/content/companies-payroll.ts`)
+describes it from the app's code (`UAS` repo, commit 6af468f), not from the owner's words. **Check these against how
+you sell it:**
+
+- **A core module, not optional.** The app has no per-company switch for payroll (the «الرواتب» menu is always
+  there; its tax, social-security and advance types start switched off). If it should be sold as optional, say so.
+- **No income-tax table comes with the program**: the company enters the table in force (allowances, brackets,
+  effective date). The page says this plainly, and an FAQ answers "Does Genoa come with the Iraqi income-tax table?"
+  with "No". If Genoa Systems sets the table up for customers, the page can say so.
+- **Social security**: the page gives no rates. The app starts from 5% / 12% as an editable first row.
+- **Roles**: "an accountant prepares the sheet, and someone with posting rights, such as the auditor or the
+  organisation's manager, approves it", from the app's permissions (EnterVouchers / PostVouchers).
+- **Not stated because the app does not do it**: attendance or time tracking, a payslip per employee, bank-transfer
+  files, cost centres on payroll entries, payroll in dollars, importing employees from Excel, PDF export (print only).
+- **Screenshot** `companies-payroll` is cropped from the promo video (demo data).
+- Seen in passing, for the app rather than the site: the employee list (salary and net columns) and the payroll
+  settings page have no permission check, so read-only and store roles can see salaries there.
 
 ## Found while taking real screenshots (Genoa app, `UAS` repo)
 

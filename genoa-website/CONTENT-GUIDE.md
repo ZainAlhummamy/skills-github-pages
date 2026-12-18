@@ -33,6 +33,9 @@ added to `CLAIMS-TO-VERIFY.md` for the team to confirm before launch.
 - Inventory.
 - Sales and purchasing.
 - Customer and supplier ledgers, with ageing.
+- Payroll (owner, 18 Dec 2026), a core module. Details may be stated only as the app does them (`UAS` repo,
+  `Models/Payroll*.cs`, `Services/Payroll*.cs`; summary at the top of `src/content/companies-payroll.ts`). Never say
+  that an Iraqi income-tax table comes with the program: the company enters the table in force.
 - Multi-currency (US dollar alongside Iraqi dinar) — **optional**.
 - Landed cost (freight and customs added on top of item cost) — **optional**.
 - AI assistant (المساعد الذكي): AI that helps the user inside the software. **That is all that is confirmed.**
