@@ -11,6 +11,7 @@ import FeatureCards from '../../../components/FeatureCards.astro';
 import FaqList from '../../../components/FaqList.astro';
 import ProductCtas from '../../../components/ProductCtas.astro';
 import CtaBand from '../../../components/CtaBand.astro';
+import ProductVideo from '../../../components/ProductVideo.astro';
 import AaByline from '../../../components/aa/AaByline.astro';
 import { LANGS, type Lang, type ProductId } from '../../../content/types';
 import { products, productList } from '../../../content';
@@ -56,6 +57,7 @@ const jsonld = pageGraph({
   // Built on Academic Accountant's accounting and technology expertise (the hero's by-line links to the office).
   ...(fromAa ? { mentions: [ids.academicAccountant] } : {}),
   image: abs(og),
+  ...(p.video ? { video: productId } : {}),
 });
 const crossSell = p.crossSell.heading[lang];
 ---
@@ -82,6 +84,8 @@ const crossSell = p.crossSell.heading[lang];
       </div>
     </div>
   </section>
+
+  {p.video && <ProductVideo lang={lang} product={p} />}
 
   <div class="section" data-product={productId}>
     <div class="container content-grid">

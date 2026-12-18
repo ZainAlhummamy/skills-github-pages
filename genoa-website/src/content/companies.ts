@@ -1,5 +1,6 @@
 import type { Product } from './types';
 import { aiFeatures } from './companies-ai';
+import { payrollFeature } from './companies-payroll';
 
 /**
  * Genoa (for companies): product overview, feature pages and FAQ page.
@@ -16,6 +17,22 @@ export const companies: Product = {
   crossSell: {
     to: 'government',
     heading: { ar: 'تبحث عن برنامج لقسم حسابات في دائرة حكومية؟', en: 'Looking for software for a government accounts section?' },
+  },
+  // The owner's promo video (18 Dec 2026), re-encoded for the web; Arabic on screen, demo data.
+  video: {
+    src: '/video/genoa-promo.mp4',
+    poster: '/video/genoa-promo-poster.webp',
+    width: 1920,
+    height: 1080,
+    duration: 'PT1M36S',
+    uploadDate: '2026-12-18',
+    inLanguage: 'ar',
+    heading: { ar: 'شاهد Genoa في دقيقة ونصف', en: 'See Genoa in a minute and a half' },
+    intro: {
+      ar: 'جولة قصيرة في شاشات Genoa ببيانات تجريبية: دليل الحسابات والقيود والفواتير والمخازن والتقارير والمساعد الذكي.',
+      en: 'A short tour of Genoa’s screens with demo data: the chart of accounts, journal entries, invoices, warehouses, reports and the AI assistant. The video is in Arabic.',
+    },
+    name: { ar: 'جولة في نظام Genoa المحاسبي', en: 'A tour of the Genoa accounting system' },
   },
   accent: '#1746a2',
   schema: {
@@ -34,11 +51,11 @@ export const companies: Product = {
       h1: "Genoa: نظام محاسبي للشركات العراقية مع إدارة المخازن",
       productName: "Genoa",
       answer:
-        "Genoa برنامج محاسبي عراقي للشركات التي تشتري المواد وتخزنها وتبيعها، ويعتمد دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفقاً للمعايير الدولية لإعداد التقارير المالية (IFRS). يضم البرنامج الحسابات والمخازن والمبيعات والمشتريات وذمم الزبائن والمجهزين مع أعمار الذمم. ويوفر ميزتين اختياريتين هما تعدد العملات (الدولار الأمريكي إلى جانب الدينار العراقي) والكلفة الواصلة (إضافة الشحن والكمارك إلى كلفة المادة). والميزتان معطّلتان افتراضياً، وتُفعَّلان لكل شركة على حدة حسب حاجتها. وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها. وGenoa من نتاج المحاسب الأكاديمي، بُني وفق خبراته المحاسبية والتقنية.",
+        "Genoa برنامج محاسبي عراقي للشركات التي تشتري المواد وتخزنها وتبيعها، ويعتمد دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفقاً للمعايير الدولية لإعداد التقارير المالية (IFRS). يضم البرنامج الحسابات والمخازن والمبيعات والمشتريات وذمم الزبائن والمجهزين مع أعمار الذمم والرواتب. ويوفر ميزتين اختياريتين هما تعدد العملات (الدولار الأمريكي إلى جانب الدينار العراقي) والكلفة الواصلة (إضافة الشحن والكمارك إلى كلفة المادة). والميزتان معطّلتان افتراضياً، وتُفعَّلان لكل شركة على حدة حسب حاجتها. وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها. وGenoa من نتاج المحاسب الأكاديمي، بُني وفق خبراته المحاسبية والتقنية.",
       whatIs: {
         heading: "ما هو Genoa؟",
         body: [
-          "برنامج Genoa نظام محاسبي مخصص للشركات، يعتمد دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفقاً للمعايير الدولية لإعداد التقارير المالية (IFRS). يجمع في برنامج واحد الحسابات والمخازن والمبيعات والمشتريات وذمم الزبائن والمجهزين مع أعمار الذمم. والغاية منه أن تدير الشركة التجارية العراقية حساباتها ومخزنها وديونها من نظام واحد، بدلاً من دفاتر وجداول متفرقة.",
+          "برنامج Genoa نظام محاسبي مخصص للشركات، يعتمد دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفقاً للمعايير الدولية لإعداد التقارير المالية (IFRS). يجمع في برنامج واحد الحسابات والمخازن والمبيعات والمشتريات وذمم الزبائن والمجهزين مع أعمار الذمم والرواتب. والغاية منه أن تدير الشركة التجارية العراقية حساباتها ومخزنها وديونها من نظام واحد، بدلاً من دفاتر وجداول متفرقة.",
           "ويضم Genoa ميزتين اختياريتين للشركات التي تحتاج إليهما: تعدد العملات لمن يتعامل بالدولار الأمريكي إلى جانب الدينار العراقي، والكلفة الواصلة لمن يستورد ويريد إضافة الشحن والكمارك إلى كلفة المادة. والميزتان معطّلتان افتراضياً، وتُفعَّلان لكل شركة على حدة حسب حاجتها.",
           "وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها. والميزتان تعينان المستخدم، وتبقى مراجعة العمل واعتماده للمحاسب.",
           "أما أقسام الحسابات في الدوائر الحكومية العراقية فلها منتج منفصل هو Genoa Gov. وهذه الصفحة تخص Genoa للشركات فقط.",
@@ -60,7 +77,7 @@ export const companies: Product = {
       },
       modulesHeading: "ما هي وحدات برنامج Genoa؟",
       modulesIntro:
-        "يعتمد Genoa دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفق معايير IFRS، ويتكون من أربع وحدات أساسية وميزتين اختياريتين. الوحدات الأساسية هي الحسابات، والمخازن، والمبيعات والمشتريات، وذمم الزبائن والمجهزين مع أعمار الذمم. أما الميزتان الاختياريتان فهما تعدد العملات والكلفة الواصلة، وهما معطّلتان افتراضياً وتُفعَّلان لكل شركة على حدة حسب حاجتها. وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها.",
+        "يعتمد Genoa دليل حسابات النظام المحاسبي الموحد، ويمكنه إعداد القوائم المالية وفق معايير IFRS، ويتكون من خمس وحدات أساسية وميزتين اختياريتين. الوحدات الأساسية هي الحسابات، والمخازن، والمبيعات والمشتريات، وذمم الزبائن والمجهزين مع أعمار الذمم، والرواتب. أما الميزتان الاختياريتان فهما تعدد العملات والكلفة الواصلة، وهما معطّلتان افتراضياً وتُفعَّلان لكل شركة على حدة حسب حاجتها. وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها.",
       sections: [
         {
           heading: "كيف ترتبط وحدات Genoa ببعضها؟",
@@ -94,7 +111,7 @@ export const companies: Product = {
         { label: "دليل الحسابات والقوائم المالية", value: "دليل حسابات النظام المحاسبي الموحد، وقوائم مالية وفق معايير IFRS" },
         {
           label: "الوحدات الأساسية",
-          value: "الحسابات، المخازن، المبيعات والمشتريات، ذمم الزبائن والمجهزين مع أعمار الذمم",
+          value: "الحسابات، المخازن، المبيعات والمشتريات، ذمم الزبائن والمجهزين مع أعمار الذمم، الرواتب",
         },
         {
           label: "الميزات الاختيارية",
@@ -116,11 +133,11 @@ export const companies: Product = {
       h1: "Genoa: accounting and inventory software for Iraqi companies",
       productName: "Genoa",
       answer:
-        "Genoa is accounting software for Iraqi companies that buy, stock and sell goods, and it uses the chart of accounts of the Iraqi Unified Accounting System and can prepare financial statements based on International Financial Reporting Standards (IFRS). It covers accounting, inventory, sales and purchasing, and customer and supplier ledgers with ageing. Two optional features are available: multi-currency (the US dollar alongside the Iraqi dinar) and landed cost (freight and customs added on top of item cost). Both are off by default and are switched on per organisation. Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it. Genoa is a product of Academic Accountant, built on its accounting and technology expertise.",
+        "Genoa is accounting software for Iraqi companies that buy, stock and sell goods, and it uses the chart of accounts of the Iraqi Unified Accounting System and can prepare financial statements based on International Financial Reporting Standards (IFRS). It covers accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing, and payroll. Two optional features are available: multi-currency (the US dollar alongside the Iraqi dinar) and landed cost (freight and customs added on top of item cost). Both are off by default and are switched on per organisation. Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it. Genoa is a product of Academic Accountant, built on its accounting and technology expertise.",
       whatIs: {
         heading: "What is Genoa?",
         body: [
-          "Genoa is accounting software built for companies, and it uses the chart of accounts of the Iraqi Unified Accounting System and can prepare financial statements based on International Financial Reporting Standards (IFRS). It brings accounting, inventory, sales and purchasing, and customer and supplier ledgers with ageing together in one product. The aim is to let an Iraqi trading company run its books, stock and debts from one system instead of separate notebooks and spreadsheets.",
+          "Genoa is accounting software built for companies, and it uses the chart of accounts of the Iraqi Unified Accounting System and can prepare financial statements based on International Financial Reporting Standards (IFRS). It brings accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing, and payroll together in one product. The aim is to let an Iraqi trading company run its books, stock and debts from one system instead of separate notebooks and spreadsheets.",
           "Genoa also offers two optional features for companies that need them: multi-currency, for businesses that deal in US dollars alongside Iraqi dinars, and landed cost, for importers who want freight and customs added to the cost of their goods. Both are off by default and are switched on per organisation, according to each company's needs.",
           "Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it. Both support the user; reviewing and approving the work stays with the accountant.",
           "Accounting offices in Iraqi government departments have a separate product, Genoa Gov. This page is about Genoa for companies only.",
@@ -142,7 +159,7 @@ export const companies: Product = {
       },
       modulesHeading: "What modules does Genoa include?",
       modulesIntro:
-        "Genoa uses the Unified Accounting System chart of accounts, can prepare IFRS-based financial statements, and is made up of four core modules and two optional features. The core modules are accounting, inventory, sales and purchasing, and customer and supplier ledgers with ageing. The optional features are multi-currency and landed cost, which are off by default and switched on per organisation as needed. Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it.",
+        "Genoa uses the Unified Accounting System chart of accounts, can prepare IFRS-based financial statements, and is made up of five core modules and two optional features. The core modules are accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing, and payroll. The optional features are multi-currency and landed cost, which are off by default and switched on per organisation as needed. Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it.",
       sections: [
         {
           heading: "How do Genoa's modules connect?",
@@ -176,7 +193,7 @@ export const companies: Product = {
         { label: "Chart of accounts and statements", value: "Unified Accounting System chart of accounts; IFRS-based financial statements" },
         {
           label: "Core modules",
-          value: "Accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing",
+          value: "Accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing, payroll",
         },
         {
           label: "Optional features",
@@ -976,6 +993,9 @@ export const companies: Product = {
       },
     },
 
+    // 4b. Payroll (src/content/companies-payroll.ts)
+    payrollFeature,
+
     // 5. Multi-currency (optional)
     {
       slug: 'multi-currency',
@@ -1302,7 +1322,7 @@ export const companies: Product = {
             {
               q: "ما هي الوحدات الموجودة في برنامج Genoa؟",
               a: [
-                "يضم برنامج Genoa أربع وحدات أساسية: الحسابات، والمخازن، والمبيعات والمشتريات، وذمم الزبائن والمجهزين مع أعمار الذمم.",
+                "يضم برنامج Genoa خمس وحدات أساسية: الحسابات، والمخازن، والمبيعات والمشتريات، وذمم الزبائن والمجهزين مع أعمار الذمم، والرواتب.",
                 "ويوفر أيضاً ميزتين اختياريتين: تعدد العملات (الدولار الأمريكي إلى جانب الدينار العراقي) والكلفة الواصلة (إضافة الشحن والكمارك إلى كلفة المادة). والميزتان معطّلتان افتراضياً، وتُفعَّلان لكل شركة على حدة حسب حاجتها.",
                 "وفي Genoa ميزتان تعملان بالذكاء الاصطناعي: مساعد ذكي يساعد المستخدم داخل البرنامج، وإضافة فاتورة مباشرة من صورتها.",
               ],
@@ -1449,7 +1469,7 @@ export const companies: Product = {
             {
               q: "What modules does Genoa have?",
               a: [
-                "Genoa has four core modules: accounting, inventory, sales and purchasing, and customer and supplier ledgers with ageing.",
+                "Genoa has five core modules: accounting, inventory, sales and purchasing, customer and supplier ledgers with ageing, and payroll.",
                 "It also offers two optional features: multi-currency (the US dollar alongside the Iraqi dinar) and landed cost (freight and customs added on top of item cost). Both are off by default and switched on per organisation, according to each company's needs.",
                 "Genoa also has two AI-powered features: an AI assistant that helps the user inside the software, and adding an invoice directly from an image of it.",
               ],

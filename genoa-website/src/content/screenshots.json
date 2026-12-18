@@ -64,6 +64,18 @@
       1080
     ]
   },
+  "companies-payroll": {
+    "src": "/screenshots/companies-payroll.webp",
+    "width": 1078,
+    "height": 590,
+    "alt": {
+      "ar": "كشف رواتب شهري في Genoa: الراتب الاسمي والمخصصات والعمل الإضافي في الاستحقاقات، والضمان والجزاءات في الاستقطاعات، وصافي راتب كل موظف، ببيانات تجريبية.",
+      "en": "A monthly payroll sheet in Genoa: basic salary, allowances and overtime under earnings, social security and penalties under deductions, and each employee's net pay, with demo data."
+    },
+    "widths": [
+      720
+    ]
+  },
   "companies-sales-purchasing": {
     "src": "/screenshots/companies-sales-purchasing.webp",
     "width": 1440,
