@@ -1598,6 +1598,40 @@ h2.ruled::after {
   font-size: 0.85rem;
 }
 
+/* ---- Product promo video (src/components/ProductVideo.astro) ---- */
+.product-video {
+  margin: 0;
+  max-width: 1040px;
+}
+.product-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #0b1324;
+  box-shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 18px 40px rgb(15 27 45 / 10%);
+}
+.product-video figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.product-video .tag {
+  flex: none;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--gov-ink);
+  background: var(--gov-soft);
+  border: 1px solid #b9e0d9;
+  border-radius: 999px;
+  padding: 0 0.55rem;
+}
+
 /* ---- Product screenshot gallery (scroll-snap, no JS) ---- */
 .gallery-section {
   overflow: hidden;

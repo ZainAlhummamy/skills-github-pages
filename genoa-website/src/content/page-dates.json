@@ -1,11 +1,11 @@
 {
   "/ar/": {
-    "hash": "57e6b5d32cce896e",
-    "modified": "2026-12-01"
+    "hash": "fc61d513530de754",
+    "modified": "2026-12-18"
   },
   "/ar/about/": {
-    "hash": "b1f0af3029772e49",
-    "modified": "2026-12-01"
+    "hash": "3f744a86c63be786",
+    "modified": "2026-12-18"
   },
   "/ar/academic-accountant/": {
     "hash": "603060342d02cd31",
@@ -16,8 +16,8 @@
     "modified": "2026-12-01"
   },
   "/ar/companies/": {
-    "hash": "f1c6499549dcfdb9",
-    "modified": "2026-11-16"
+    "hash": "1c8f22ff7a6a503f",
+    "modified": "2026-12-18"
   },
   "/ar/companies/accounting/": {
     "hash": "58205352084faa8f",
@@ -32,8 +32,8 @@
     "modified": "2026-11-16"
   },
   "/ar/companies/faq/": {
-    "hash": "422d1ee8fff7007c",
-    "modified": "2026-11-16"
+    "hash": "9cf40f8e4d7d658c",
+    "modified": "2026-12-18"
   },
   "/ar/companies/inventory/": {
     "hash": "54aa3614f2b6a5b5",
@@ -51,6 +51,10 @@
     "hash": "f44cd7cba45a296f",
     "modified": "2026-11-16"
   },
+  "/ar/companies/payroll/": {
+    "hash": "f108275a3b5ad0dd",
+    "modified": "2026-12-18"
+  },
   "/ar/companies/sales-purchasing/": {
     "hash": "8cc34441a9e5cf62",
     "modified": "2026-11-16"
@@ -61,11 +65,11 @@
   },
   "/ar/contact/": {
     "hash": "79a3e2138aadd38a",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/government/": {
-    "hash": "0b9482bd848e8088",
-    "modified": "2026-11-16"
+    "hash": "e9c1b13a2c3634aa",
+    "modified": "2026-12-18"
   },
   "/ar/government/budgets/": {
     "hash": "d37b8de55d18d3de",
@@ -109,43 +113,43 @@
   },
   "/ar/wathiqa/": {
     "hash": "ee71204812baad53",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/arabic-ocr/": {
     "hash": "7ae11c6ea2cbc948",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/backup-audit/": {
     "hash": "8e177a33071b5e56",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/faq/": {
     "hash": "65e463c5fe7c2572",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/incoming-outgoing/": {
     "hash": "23617b3740768620",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/permissions/": {
     "hash": "e7e8d7013a8e7b87",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/referrals/": {
     "hash": "54b92eb25d0a358a",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/ar/wathiqa/search/": {
     "hash": "3dd1915b9dd51768",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/en/": {
-    "hash": "4af371756064638b",
-    "modified": "2026-12-01"
+    "hash": "20519da4bd0a4711",
+    "modified": "2026-12-18"
   },
   "/en/about/": {
-    "hash": "7f2d789acc8f0051",
-    "modified": "2026-12-01"
+    "hash": "378926e28509b903",
+    "modified": "2026-12-18"
   },
   "/en/academic-accountant/": {
     "hash": "a7a99abda6424640",
@@ -156,8 +160,8 @@
     "modified": "2026-12-01"
   },
   "/en/companies/": {
-    "hash": "964d57df15e91bfd",
-    "modified": "2026-11-16"
+    "hash": "4f892584d3ccc986",
+    "modified": "2026-12-18"
   },
   "/en/companies/accounting/": {
     "hash": "772be8af8eaa8b8a",
@@ -172,8 +176,8 @@
     "modified": "2026-11-16"
   },
   "/en/companies/faq/": {
-    "hash": "a3b4a734e87dc5b8",
-    "modified": "2026-11-16"
+    "hash": "91149a2c02ade97e",
+    "modified": "2026-12-18"
   },
   "/en/companies/inventory/": {
     "hash": "50afde5d7d66beaf",
@@ -191,6 +195,10 @@
     "hash": "ebc316a4b0fac7c3",
     "modified": "2026-11-16"
   },
+  "/en/companies/payroll/": {
+    "hash": "b575943abdcd289e",
+    "modified": "2026-12-18"
+  },
   "/en/companies/sales-purchasing/": {
     "hash": "ce65688d2d4ac935",
     "modified": "2026-11-16"
@@ -201,11 +209,11 @@
   },
   "/en/contact/": {
     "hash": "739551068c609834",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/en/government/": {
-    "hash": "22259408d121044b",
-    "modified": "2026-11-16"
+    "hash": "66451a0c0a2aebe7",
+    "modified": "2026-12-18"
   },
   "/en/government/budgets/": {
     "hash": "36369f38e5af88c0",
@@ -261,11 +269,11 @@
   },
   "/en/wathiqa/faq/": {
     "hash": "d8640c579b346579",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/en/wathiqa/incoming-outgoing/": {
     "hash": "aa15eee943692392",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/en/wathiqa/permissions/": {
     "hash": "165dc68eff39bce9",

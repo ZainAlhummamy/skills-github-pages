@@ -137,6 +137,8 @@ export interface Product {
    * unless `body` is given (Wathiqa: Genoa's answer names Academic Accountant, which Wathiqa's pages never do).
    */
   crossSell: { to: ProductId; heading: L; body?: L };
+  /** The product's promo video, shown under the overview page's hero with VideoObject JSON-LD (src/lib/seo.ts). */
+  video?: ProductVideo;
   /** Accent colour of the product's placeholder screenshots. */
   accent: string;
   /** Facts for the product's SoftwareApplication node (src/lib/seo.ts). */
@@ -156,6 +158,26 @@ export interface Product {
 }
 
 export type ProductId = 'companies' | 'government' | 'wathiqa';
+
+export interface ProductVideo {
+  /** Under public/, e.g. "/video/genoa-promo.mp4": H.264 + AAC MP4 with faststart (see README, "Videos"). */
+  src: string;
+  /** A frame of the video, same aspect ratio. */
+  poster: string;
+  width: number;
+  height: number;
+  /** ISO 8601 duration, e.g. "PT1M36S". */
+  duration: string;
+  /** The day the video was put on the site (VideoObject uploadDate). */
+  uploadDate: string;
+  /** Language spoken and shown in the video (BCP 47). */
+  inLanguage: string;
+  heading: L;
+  /** One or two sentences under the heading: what the video shows. Also the VideoObject description. */
+  intro: L;
+  /** The VideoObject name. */
+  name: L;
+}
 
 export type IconKey =
   | 'ledger'
@@ -180,4 +202,5 @@ export type IconKey =
   | 'mail'
   | 'search'
   | 'send'
-  | 'lock';
+  | 'lock'
+  | 'payroll';
