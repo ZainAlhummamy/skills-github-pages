@@ -245,7 +245,29 @@ export interface PageGraphInput {
   /** FAQ page: the WebPage itself is the FAQPage. */
   faqPage?: Faq[];
   image: string;
+  /** A product whose promo video plays on the page (Product.video) -> VideoObject node, the page's `video`. */
+  video?: ProductId;
 }
+
+/** VideoObject for a product's promo video, played on its overview page. */
+export const videoNode = (productId: ProductId, url: string, lang: Lang): Node => {
+  const v = products[productId].video!;
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video`,
+    name: v.name[lang],
+    description: v.intro[lang],
+    thumbnailUrl: abs(v.poster),
+    contentUrl: abs(v.src),
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    width: v.width,
+    height: v.height,
+    inLanguage: v.inLanguage,
+    publisher: { '@id': ids.org },
+    about: { '@id': ids.product(productId) },
+  };
+};
 
 export const pageGraph = (i: PageGraphInput) => {
   const url = abs(i.pathname);
@@ -274,6 +296,7 @@ export const pageGraph = (i: PageGraphInput) => {
         ? { about: i.about.map((p) => ({ '@id': ids.product(p) })) }
         : { about: { '@id': ids.org } }),
     ...(i.mentions?.length ? { mentions: i.mentions.map((id) => ({ '@id': id })) } : {}),
+    ...(i.video ? { video: { '@id': `${url}#video` } } : {}),
   });
 
   graph.push(page, websiteNode(i.lang), organizationNode(i.lang));
@@ -281,6 +304,7 @@ export const pageGraph = (i: PageGraphInput) => {
   else for (const p of i.about ?? []) graph.push(softwareNode(p, i.lang));
   if (hasCrumbs) graph.push(breadcrumbNode(url, i.breadcrumbs!));
   if (i.faqs?.length) graph.push(faqNode(url, i.faqs, i.lang, false));
+  if (i.video) graph.push(videoNode(i.video, url, i.lang));
   // A page that points to the office (a product's creator, a mention) but is not about it carries its short node.
   if (i.subject !== 'academic-accountant' && JSON.stringify(graph).includes(`"${ids.academicAccountant}"`)) {
     graph.push(academicAccountantRef(i.lang));

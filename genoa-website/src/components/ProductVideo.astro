@@ -1,0 +1,41 @@
+---
+import type { Lang, Product } from '../content/types';
+import { t } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  product: Product;
+}
+const { lang, product } = Astro.props;
+const v = product.video!;
+// "PT1M36S" -> "1:36", shown next to the demo-data tag.
+const [, m = '0', s = '0'] = v.duration.match(/PT(?:(\d+)M)?(?:(\d+)S)?/) ?? [];
+const length = `${m}:${s.padStart(2, '0')}`;
+// preload="none": a visitor downloads only the poster (14 KB) until they press play, not the 8 MB video.
+---
+<section class="section" data-product={product.id} aria-labelledby="video-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 id="video-heading">{v.heading[lang]}</h2>
+      <p>{v.intro[lang]}</p>
+    </div>
+    <figure class="product-video" data-reveal>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={v.poster}
+        width={v.width}
+        height={v.height}
+        lang={v.inLanguage}
+        aria-label={v.name[lang]}
+      >
+        <source src={v.src} type="video/mp4" />
+        <a href={v.src}>{v.name[lang]}</a>
+      </video>
+      <figcaption>
+        <span class="tag demo">{t('demoDataTag', lang)}</span>
+        <span><time datetime={v.duration}>{length}</time></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

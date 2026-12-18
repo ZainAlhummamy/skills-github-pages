@@ -142,6 +142,23 @@ the owner's promo video and the owner. These sentences go a little beyond them. 
 - **The cross-sell box** on the Wathiqa overview names Genoa and Genoa Gov as Genoa Systems' other products.
 - **Price** (FAQ "How much does Wathiqa cost?"): prices are not published, as for Genoa.
 
+## Genoa promo video (added 18 Dec 2026)
+
+The owner's promo video (`public/video/genoa-promo.mp4`, 1:36, Arabic) plays on the Genoa overview page. It shows
+things the site does not say yet. The site's text was **not** changed to match it; confirm each before it is
+written into the pages:
+
+- **Payroll** («كشف الرواتب بالاستحقاقات والاستقطاعات») and «نظام واحد لحسابات شركتك ومخازنها ورواتبها»: no Genoa
+  page mentions payroll.
+- **"No servers or installation: a browser and an internet connection are enough"** («لا خوادم ولا برامج تُنصَّب»):
+  the FAQ "Is the software cloud-based, or installed on our own computers?" is still unanswered, and
+  `SoftwareApplication.operatingSystem` is unset.
+- **"We start with you for free"** («نبدأ معك مجاناً»): moving your data to Genoa, setting up the chart of accounts,
+  training your team, technical support. The matching FAQ answers are still empty.
+- **Users and permissions per role**, **each company separate with its own data**.
+
+The section's own text (`video.intro`) names only screens the site already describes.
+
 ## Found while taking real screenshots (Genoa app, `UAS` repo)
 
 - ⚠️ **Landed cost.** The Genoa app has no landed-cost or freight feature in its code (no allocation of freight/customs to item cost). The closest is a purchase tax code that can be set to add to goods cost. The website still describes landed cost as a feature (from the original brief), and its screenshot slot stays a placeholder. Confirm whether landed cost exists (another branch/version?) — if not, remove or reword the landed-cost page, the home and overview mentions, and the FAQ answers.

@@ -132,6 +132,20 @@ To add real screenshots (from the software, with **fictional demo data only** �
    "بيانات تجريبية / Demo data" tag, and product pages gain a "شاهد البرنامج" gallery once a
    product has two or more.
 
+## Videos
+
+A product's promo video is set in its content file (`video` in `src/content/companies.ts`; type `ProductVideo`) and
+plays under the overview page's hero, with a `VideoObject` in the page's JSON-LD. Files live in `public/video/`.
+Re-encode an owner's video before adding it, so it stays small and starts playing before it has fully downloaded:
+
+```bash
+ffmpeg -i input.mp4 -c:v libx264 -preset slow -crf 26 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart public/video/<name>.mp4
+ffmpeg -ss 9 -i input.mp4 -frames:v 1 -vf scale=1280:-1 -c:v libwebp -quality 82 public/video/<name>-poster.webp
+```
+
+Keep each file well under 25 MiB (Cloudflare Pages' limit per file). The page uses `preload="none"`, so visitors
+download only the poster until they press play.
+
 ## Deploying
 
 **Full deployment brief (hosts, env vars, verification): [`DEPLOY.md`](DEPLOY.md).**

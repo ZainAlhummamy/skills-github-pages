@@ -17,6 +17,22 @@ export const companies: Product = {
     to: 'government',
     heading: { ar: 'تبحث عن برنامج لقسم حسابات في دائرة حكومية؟', en: 'Looking for software for a government accounts section?' },
   },
+  // The owner's promo video (18 Dec 2026), re-encoded for the web; Arabic on screen, demo data.
+  video: {
+    src: '/video/genoa-promo.mp4',
+    poster: '/video/genoa-promo-poster.webp',
+    width: 1920,
+    height: 1080,
+    duration: 'PT1M36S',
+    uploadDate: '2026-12-18',
+    inLanguage: 'ar',
+    heading: { ar: 'شاهد Genoa في دقيقة ونصف', en: 'See Genoa in a minute and a half' },
+    intro: {
+      ar: 'جولة قصيرة في شاشات Genoa ببيانات تجريبية: دليل الحسابات والقيود والفواتير والمخازن والتقارير والمساعد الذكي.',
+      en: 'A short tour of Genoa’s screens with demo data: the chart of accounts, journal entries, invoices, warehouses, reports and the AI assistant. The video is in Arabic.',
+    },
+    name: { ar: 'جولة في نظام Genoa المحاسبي', en: 'A tour of the Genoa accounting system' },
+  },
   accent: '#1746a2',
   schema: {
     idSlug: 'genoa',
